@@ -1448,6 +1448,21 @@ var EntityManagementExternalOwnerTypeTypes = struct {
 	WORKSPACE: "WORKSPACE",
 }
 
+// EntityManagementFleetAgentControlMode - How Agent Control manages agents in a fleet
+type EntityManagementFleetAgentControlMode string
+
+var EntityManagementFleetAgentControlModeTypes = struct {
+	// Agent Control manages agent config only
+	CONFIG_ONLY EntityManagementFleetAgentControlMode
+	// Agent Control manages agent config, installs, and upgrades
+	FULL_MANAGEMENT EntityManagementFleetAgentControlMode
+}{
+	// Agent Control manages agent config only
+	CONFIG_ONLY: "CONFIG_ONLY",
+	// Agent Control manages agent config, installs, and upgrades
+	FULL_MANAGEMENT: "FULL_MANAGEMENT",
+}
+
 // EntityManagementFleetDeploymentPhase - Phases a fleet deployment can have
 type EntityManagementFleetDeploymentPhase string
 
@@ -1473,6 +1488,17 @@ var EntityManagementFleetDeploymentPhaseTypes = struct {
 	INTERNAL_FAILURE: "INTERNAL_FAILURE",
 	// Deployment is under rollout
 	IN_PROGRESS: "IN_PROGRESS",
+}
+
+// EntityManagementFleetProduct - The product a fleet is used by or with
+type EntityManagementFleetProduct string
+
+var EntityManagementFleetProductTypes = struct {
+	// Pipeline Control Gateway
+	PIPELINE_CONTROL_GATEWAY EntityManagementFleetProduct
+}{
+	// Pipeline Control Gateway
+	PIPELINE_CONTROL_GATEWAY: "PIPELINE_CONTROL_GATEWAY",
 }
 
 // EntityManagementHostingPlatform - List of possible hosting platforms of the repository.
@@ -2066,6 +2092,21 @@ var FleetControlEntityScopeTypes = struct {
 	ORGANIZATION: "ORGANIZATION",
 }
 
+// FleetControlFleetAgentControlMode - How Agent Control manages agents in a fleet.
+type FleetControlFleetAgentControlMode string
+
+var FleetControlFleetAgentControlModeTypes = struct {
+	// Agent Control manages agent config only.
+	CONFIG_ONLY FleetControlFleetAgentControlMode
+	// Agent Control manages agent config, installs, and upgrades.
+	FULL_MANAGEMENT FleetControlFleetAgentControlMode
+}{
+	// Agent Control manages agent config only.
+	CONFIG_ONLY: "CONFIG_ONLY",
+	// Agent Control manages agent config, installs, and upgrades.
+	FULL_MANAGEMENT: "FULL_MANAGEMENT",
+}
+
 // FleetControlFleetDeploymentPhase - Phases of a fleet deployment
 type FleetControlFleetDeploymentPhase string
 
@@ -2087,6 +2128,17 @@ var FleetControlFleetDeploymentPhaseTypes = struct {
 	FAILED: "FAILED",
 	// Deployment is in progress
 	IN_PROGRESS: "IN_PROGRESS",
+}
+
+// FleetControlFleetProduct - The product a fleet is used by or with.
+type FleetControlFleetProduct string
+
+var FleetControlFleetProductTypes = struct {
+	// Pipeline Control Gateway
+	PIPELINE_CONTROL_GATEWAY FleetControlFleetProduct
+}{
+	// Pipeline Control Gateway
+	PIPELINE_CONTROL_GATEWAY: "PIPELINE_CONTROL_GATEWAY",
 }
 
 // FleetControlManagedEntityType - Entity types that a Fleet can manage
@@ -4902,11 +4954,21 @@ type EntityManagementFleetEntity struct {
 	Scope EntityManagementScopedReference `json:"scope"`
 	// Collection of tags.
 	Tags []EntityManagementTag `json:"tags"`
+	// Fixed properties of the fleet, set when the fleet is created
+	Traits EntityManagementFleetTraits `json:"traits,omitempty"`
 	// The entity type.
 	Type string `json:"type"`
 }
 
 func (x *EntityManagementFleetEntity) ImplementsEntityManagementEntity() {}
+
+// EntityManagementFleetTraits - Fixed properties of a fleet, set when the fleet is created
+type EntityManagementFleetTraits struct {
+	// How Agent Control manages agents. No value for fleets created before traits existed, which means FULL_MANAGEMENT.
+	AgentControlMode EntityManagementFleetAgentControlMode `json:"agentControlMode,omitempty"`
+	// The products the fleet is used by or with
+	Products []EntityManagementFleetProduct `json:"products,omitempty"`
+}
 
 // EntityManagementGitRepositoryEntity - An entity representing a Repository of a organization
 type EntityManagementGitRepositoryEntity struct {
@@ -6292,6 +6354,8 @@ type FleetControlFleetEntityCreateInput struct {
 	Scope FleetControlScopedReferenceInput `json:"scope,omitempty"`
 	// The fleet entity tags
 	Tags []FleetControlTagInput `json:"tags,omitempty"`
+	// Fixed properties of the fleet, set when the fleet is created.
+	Traits *FleetControlFleetTraitsCreateInput `json:"traits,omitempty"`
 }
 
 // FleetControlFleetEntityResult - The result returned for an updated fleet entity
@@ -6316,6 +6380,8 @@ type FleetControlFleetEntityResult struct {
 	Scope FleetControlScopedReference `json:"scope"`
 	// Fleet entity tags
 	Tags []FleetControlTag `json:"tags"`
+	// Fixed properties of the fleet, set when the fleet is created.
+	Traits FleetControlFleetTraits `json:"traits"`
 	// Fleet entity type
 	Type string `json:"type"`
 }
@@ -6374,6 +6440,22 @@ type FleetControlFleetMembersResult struct {
 	FleetId string `json:"fleetId"`
 	// The list of modified managed entities on a fleet ring
 	Members []FleetControlFleetMemberRing `json:"members"`
+}
+
+// FleetControlFleetTraits - Fixed properties of a fleet. They are set when the fleet is created and can't change.
+type FleetControlFleetTraits struct {
+	// How Agent Control manages agents.
+	AgentControlMode FleetControlFleetAgentControlMode `json:"agentControlMode"`
+	// The products the fleet is used by or with. Empty when the fleet has no specific product.
+	Products []FleetControlFleetProduct `json:"products"`
+}
+
+// FleetControlFleetTraitsCreateInput - Fixed properties of a fleet. They are set when the fleet is created and can't change.
+type FleetControlFleetTraitsCreateInput struct {
+	// How Agent Control manages agents. CONFIG_ONLY needs managedEntityType KUBERNETESCLUSTER. Defaults to FULL_MANAGEMENT.
+	AgentControlMode FleetControlFleetAgentControlMode `json:"agentControlMode,omitempty"`
+	// The products the fleet is used by or with. Leave it out for a fleet with no specific product.
+	Products []FleetControlFleetProduct `json:"products,omitempty"`
 }
 
 // FleetControlMetadata - Metadata of an entity
