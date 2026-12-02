@@ -395,6 +395,7 @@ type DashboardWidgetColors struct {
 	Color           string                          `json:"color,omitempty"`
 	SeriesOverrides []DashboardWidgetColorOverrides `json:"seriesOverrides,omitempty"`
 	ColorPalette    string                          `json:"colorPalette,omitempty"`
+	GroupColorMode  string                          `json:"groupColorMode,omitempty"`
 }
 
 type DashboardWidgetColorOverrides struct {
