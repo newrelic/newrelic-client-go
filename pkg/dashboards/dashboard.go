@@ -68,6 +68,8 @@ const getDashboardEntityQuery = `query ($guid: EntityGuid!) {
             }
             layout { column height row width }
             title
+            description
+            linkedUrl
             visualization { id }
             id
             linkedEntities {
@@ -103,6 +105,7 @@ const getDashboardEntityQuery = `query ($guid: EntityGuid!) {
 			excluded
 			ignoreTimeRange
       		showApplyAction
+      		hiddenOnVariablesBar
 		  }
           nrqlQuery {
             accountIds
