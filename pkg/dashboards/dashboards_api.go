@@ -2092,7 +2092,6 @@ const DashboardCreateMutation = `mutation(
 				rawConfiguration
 				title
 				description
-				link
 				visualization {
 					id
 				}
@@ -4273,7 +4272,6 @@ const DashboardUpdateMutation = `mutation(
 				rawConfiguration
 				title
 				description
-				link
 				visualization {
 					id
 				}
