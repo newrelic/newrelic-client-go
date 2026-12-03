@@ -1,3 +1,9 @@
+<a name="v2.99.0"></a>
+## [v2.99.0] - 2026-12-03
+### Features
+- **dashboards:** extend DashboardWidget entity type with `description` and `link` fields ([#1528](https://github.com/newrelic/newrelic-client-go/issues/1528))
+- **dashboards:** add `RawConfiguration` struct fields: `ChartTypes`, `UnstableChartTypes`, `HiddenColumns`, `ChartStyles.LineWidths`, `ChartStyles.PointTypes`, `Colors.ColorPalette`, `Colors.GroupColorMode`, `YAxisLeft.Scale`, `YAxisRight.Scale` ([#1528](https://github.com/newrelic/newrelic-client-go/issues/1528))
+
 <a name="v2.98.0"></a>
 ## [v2.98.0] - 2026-11-16
 ### Features
