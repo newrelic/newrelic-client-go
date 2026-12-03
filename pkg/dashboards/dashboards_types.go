@@ -307,23 +307,23 @@ type RawConfiguration struct {
 	// Used by viz.markdown
 	Text string `json:"text,omitempty"`
 
-	Thresholds         interface{}                        `json:"thresholds,omitempty"`
-	Legend             *DashboardWidgetLegend             `json:"legend,omitempty"`
-	YAxisLeft          *DashboardWidgetYAxisLeft          `json:"yAxisLeft,omitempty"`
-	YAxisRight         *DashboardWidgetYAxisRight         `json:"yAxisRight,omitempty"`
-	NullValues         *DashboardWidgetNullValues         `json:"nullValues,omitempty"`
-	Units              *DashboardWidgetUnits              `json:"units,omitempty"`
-	Colors             *DashboardWidgetColors             `json:"colors,omitempty"`
-	Facet              *DashboardWidgetFacet              `json:"facet,omitempty"`
-	RefreshRate        *DashboardWidgetRefreshRate        `json:"refreshRate,omitempty"`
-	InitialSorting     *DashboardWidgetInitialSorting     `json:"initialSorting,omitempty"`
-	DataFormat         []*DashboardWidgetDataFormat       `json:"dataFormatters,omitempty"`
-	Tooltip            *DashboardWidgetTooltip            `json:"tooltip,omitempty"`
-	BillboardSettings  *DashboardWidgetBillboardSettings  `json:"billboardSettings,omitempty"`
-	ChartStyles        *DashboardWidgetChartStyles        `json:"chartStyles,omitempty"`
-	HiddenColumns      []*DashboardWidgetHiddenColumn     `json:"hiddenColumns,omitempty"`
-	ChartTypes         *DashboardWidgetChartTypes         `json:"chartTypes,omitempty"`
-	UnstableChartTypes *DashboardWidgetChartTypes         `json:"UNSTABLE_chartTypes,omitempty"`
+	Thresholds         interface{}                       `json:"thresholds,omitempty"`
+	Legend             *DashboardWidgetLegend            `json:"legend,omitempty"`
+	YAxisLeft          *DashboardWidgetYAxisLeft         `json:"yAxisLeft,omitempty"`
+	YAxisRight         *DashboardWidgetYAxisRight        `json:"yAxisRight,omitempty"`
+	NullValues         *DashboardWidgetNullValues        `json:"nullValues,omitempty"`
+	Units              *DashboardWidgetUnits             `json:"units,omitempty"`
+	Colors             *DashboardWidgetColors            `json:"colors,omitempty"`
+	Facet              *DashboardWidgetFacet             `json:"facet,omitempty"`
+	RefreshRate        *DashboardWidgetRefreshRate       `json:"refreshRate,omitempty"`
+	InitialSorting     *DashboardWidgetInitialSorting    `json:"initialSorting,omitempty"`
+	DataFormat         []*DashboardWidgetDataFormat      `json:"dataFormatters,omitempty"`
+	Tooltip            *DashboardWidgetTooltip           `json:"tooltip,omitempty"`
+	BillboardSettings  *DashboardWidgetBillboardSettings `json:"billboardSettings,omitempty"`
+	ChartStyles        *DashboardWidgetChartStyles       `json:"chartStyles,omitempty"`
+	HiddenColumns      []*DashboardWidgetHiddenColumn    `json:"hiddenColumns,omitempty"`
+	ChartTypes         *DashboardWidgetChartTypes        `json:"chartTypes,omitempty"`
+	UnstableChartTypes *DashboardWidgetChartTypes        `json:"UNSTABLE_chartTypes,omitempty"`
 }
 
 // RawConfigurationPlatformOptions represents platform widget options
@@ -411,10 +411,10 @@ type DashboardWidgetTooltip struct {
 }
 
 type DashboardWidgetChartStyles struct {
-	LineInterpolation DashboardLineInterpolationType           `json:"lineInterpolation,omitempty"`
-	Gradient          *DashboardWidgetChartStylesGradient      `json:"gradient,omitempty"`
-	LineWidths        *DashboardWidgetChartStylesLineWidths    `json:"lineWidths,omitempty"`
-	PointTypes        *DashboardWidgetChartStylesPointTypes    `json:"pointTypes,omitempty"`
+	LineInterpolation DashboardLineInterpolationType        `json:"lineInterpolation,omitempty"`
+	Gradient          *DashboardWidgetChartStylesGradient   `json:"gradient,omitempty"`
+	LineWidths        *DashboardWidgetChartStylesLineWidths `json:"lineWidths,omitempty"`
+	PointTypes        *DashboardWidgetChartStylesPointTypes `json:"pointTypes,omitempty"`
 }
 
 type DashboardWidgetChartStylesGradient struct {
@@ -422,7 +422,7 @@ type DashboardWidgetChartStylesGradient struct {
 }
 
 type DashboardWidgetChartStylesLineWidths struct {
-	LineWidth       int                                          `json:"lineWidth,omitempty"`
+	LineWidth       int                                           `json:"lineWidth,omitempty"`
 	SeriesOverrides []DashboardWidgetChartStylesLineWidthOverride `json:"seriesOverrides,omitempty"`
 }
 
@@ -432,8 +432,8 @@ type DashboardWidgetChartStylesLineWidthOverride struct {
 }
 
 type DashboardWidgetChartStylesPointTypes struct {
-	PointType       string                                          `json:"pointType,omitempty"`
-	SeriesOverrides []DashboardWidgetChartStylesPointTypeOverride   `json:"seriesOverrides,omitempty"`
+	PointType       string                                        `json:"pointType,omitempty"`
+	SeriesOverrides []DashboardWidgetChartStylesPointTypeOverride `json:"seriesOverrides,omitempty"`
 }
 
 type DashboardWidgetChartStylesPointTypeOverride struct {
@@ -555,8 +555,8 @@ var DashboardYAxisScaleTypes = struct {
 type DashboardColorPaletteType string
 
 var DashboardColorPaletteTypes = struct {
-	CONSISTENT     DashboardColorPaletteType
-	DYNAMIC        DashboardColorPaletteType
+	CONSISTENT      DashboardColorPaletteType
+	DYNAMIC         DashboardColorPaletteType
 	SEQUENTIAL_BLUE DashboardColorPaletteType
 }{
 	CONSISTENT:      "consistent",
