@@ -5417,8 +5417,8 @@ type DashboardWidget struct {
 
 	// A description of the widget.
 	Description string `json:"description,omitempty"`
-	// A URL to link the widget to.
-	LinkedURL string `json:"linkedUrl,omitempty"`
+	// A URL to link the widget to. The GraphQL field name on DashboardWidget is "link".
+	LinkedURL string `json:"link,omitempty"`
 }
 
 // special
@@ -5485,7 +5485,7 @@ func (x *DashboardWidget) UnmarshalJSON(b []byte) error {
 			if err != nil {
 				return err
 			}
-		case "linkedUrl":
+		case "link":
 			err = json.Unmarshal(*v, &x.LinkedURL)
 			if err != nil {
 				return err
