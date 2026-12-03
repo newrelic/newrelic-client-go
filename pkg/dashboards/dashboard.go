@@ -69,7 +69,7 @@ const getDashboardEntityQuery = `query ($guid: EntityGuid!) {
             layout { column height row width }
             title
             description
-            link { url title newTab }
+            link { url }
             visualization { id }
             id
             linkedEntities {
