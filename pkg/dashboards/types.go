@@ -578,7 +578,7 @@ type DashboardWidgetInput struct {
 	// A description of the widget.
 	Description string `json:"description,omitempty"`
 	// A URL to link the widget to.
-	LinkedURL string `json:"linkedUrl,omitempty"`
+	LinkedURL string `json:"link,omitempty"`
 }
 
 // DashboardWidgetLayoutInput - Widget layout input.
