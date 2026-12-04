@@ -2091,6 +2091,7 @@ const DashboardCreateMutation = `mutation(
 				}
 				rawConfiguration
 				title
+				description
 				visualization {
 					id
 				}
@@ -2121,6 +2122,7 @@ const DashboardCreateMutation = `mutation(
 				excluded
 				ignoreTimeRange
 				showApplyAction
+				hiddenOnVariablesBar
 			}
 			replacementStrategy
 			title
@@ -4269,6 +4271,7 @@ const DashboardUpdateMutation = `mutation(
 				}
 				rawConfiguration
 				title
+				description
 				visualization {
 					id
 				}
@@ -4299,6 +4302,7 @@ const DashboardUpdateMutation = `mutation(
 				excluded
 				ignoreTimeRange
 				showApplyAction
+				hiddenOnVariablesBar
 			}
 			replacementStrategy
 			title
