@@ -1,4 +1,4 @@
 package version
 
 // Version of this library
-const Version string = "2.99.0"
+const Version string = "2.100.0"
