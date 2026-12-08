@@ -1453,12 +1453,12 @@ type EntityManagementFleetAgentControlMode string
 
 var EntityManagementFleetAgentControlModeTypes = struct {
 	// Agent Control manages agent config only
-	CONFIG_ONLY EntityManagementFleetAgentControlMode
+	CONFIG_AGENTS_ONLY EntityManagementFleetAgentControlMode
 	// Agent Control manages agent config, installs, and upgrades
 	FULL_MANAGEMENT EntityManagementFleetAgentControlMode
 }{
 	// Agent Control manages agent config only
-	CONFIG_ONLY: "CONFIG_ONLY",
+	CONFIG_AGENTS_ONLY: "CONFIG_AGENTS_ONLY",
 	// Agent Control manages agent config, installs, and upgrades
 	FULL_MANAGEMENT: "FULL_MANAGEMENT",
 }
@@ -2097,12 +2097,12 @@ type FleetControlFleetAgentControlMode string
 
 var FleetControlFleetAgentControlModeTypes = struct {
 	// Agent Control manages agent config only.
-	CONFIG_ONLY FleetControlFleetAgentControlMode
+	CONFIG_AGENTS_ONLY FleetControlFleetAgentControlMode
 	// Agent Control manages agent config, installs, and upgrades.
 	FULL_MANAGEMENT FleetControlFleetAgentControlMode
 }{
 	// Agent Control manages agent config only.
-	CONFIG_ONLY: "CONFIG_ONLY",
+	CONFIG_AGENTS_ONLY: "CONFIG_AGENTS_ONLY",
 	// Agent Control manages agent config, installs, and upgrades.
 	FULL_MANAGEMENT: "FULL_MANAGEMENT",
 }
@@ -6452,7 +6452,7 @@ type FleetControlFleetTraits struct {
 
 // FleetControlFleetTraitsCreateInput - Fixed properties of a fleet. They are set when the fleet is created and can't change.
 type FleetControlFleetTraitsCreateInput struct {
-	// How Agent Control manages agents. CONFIG_ONLY needs managedEntityType KUBERNETESCLUSTER. Defaults to FULL_MANAGEMENT.
+	// How Agent Control manages agents. CONFIG_AGENTS_ONLY needs managedEntityType KUBERNETESCLUSTER. Defaults to FULL_MANAGEMENT.
 	AgentControlMode FleetControlFleetAgentControlMode `json:"agentControlMode,omitempty"`
 	// The products the fleet is used by or with. Leave it out for a fleet with no specific product.
 	Products []FleetControlFleetProduct `json:"products,omitempty"`

@@ -21,7 +21,7 @@ const testFleetTraitsMutationResponse = `{
 				"name": "pcg-config-only",
 				"managedEntityType": "KUBERNETESCLUSTER",
 				"traits": {
-					"agentControlMode": "CONFIG_ONLY",
+					"agentControlMode": "CONFIG_AGENTS_ONLY",
 					"products": ["PIPELINE_CONTROL_GATEWAY"]
 				}
 			}
@@ -42,7 +42,7 @@ func TestUnitFleetControlCreateFleet_SendsTraits(t *testing.T) {
 		Name:              "pcg-config-only",
 		ManagedEntityType: FleetControlManagedEntityTypeTypes.KUBERNETESCLUSTER,
 		Traits: &FleetControlFleetTraitsCreateInput{
-			AgentControlMode: FleetControlFleetAgentControlModeTypes.CONFIG_ONLY,
+			AgentControlMode: FleetControlFleetAgentControlModeTypes.CONFIG_AGENTS_ONLY,
 			Products:         []FleetControlFleetProduct{FleetControlFleetProductTypes.PIPELINE_CONTROL_GATEWAY},
 		},
 	})
@@ -55,11 +55,11 @@ func TestUnitFleetControlCreateFleet_SendsTraits(t *testing.T) {
 
 	fleetEntity := reqBody.Variables["fleetEntity"].(map[string]interface{})
 	assert.Equal(t, map[string]interface{}{
-		"agentControlMode": "CONFIG_ONLY",
+		"agentControlMode": "CONFIG_AGENTS_ONLY",
 		"products":         []interface{}{"PIPELINE_CONTROL_GATEWAY"},
 	}, fleetEntity["traits"])
 
-	assert.Equal(t, FleetControlFleetAgentControlModeTypes.CONFIG_ONLY, result.Entity.Traits.AgentControlMode)
+	assert.Equal(t, FleetControlFleetAgentControlModeTypes.CONFIG_AGENTS_ONLY, result.Entity.Traits.AgentControlMode)
 	assert.Equal(t, []FleetControlFleetProduct{FleetControlFleetProductTypes.PIPELINE_CONTROL_GATEWAY}, result.Entity.Traits.Products)
 }
 
@@ -114,7 +114,7 @@ func TestUnitFleetControlUpdateFleet_ReturnsTraits(t *testing.T) {
 	require.NoError(t, json.Unmarshal(*lastRequestBody, &reqBody))
 
 	assert.Contains(t, reqBody.Query, "traits {\n\t\t\tagentControlMode\n\t\t\tproducts\n\t\t}")
-	assert.Equal(t, FleetControlFleetAgentControlModeTypes.CONFIG_ONLY, result.Entity.Traits.AgentControlMode)
+	assert.Equal(t, FleetControlFleetAgentControlModeTypes.CONFIG_AGENTS_ONLY, result.Entity.Traits.AgentControlMode)
 }
 
 const testGetFleetEntityResponse = `{
@@ -128,7 +128,7 @@ const testGetFleetEntityResponse = `{
 					"type": "FLEET",
 					"product": ["PCG"],
 					"traits": {
-						"agentControlMode": "CONFIG_ONLY",
+						"agentControlMode": "CONFIG_AGENTS_ONLY",
 						"products": ["PIPELINE_CONTROL_GATEWAY"]
 					}
 				}
@@ -151,7 +151,7 @@ func TestUnitGetEntity_ReadsFleetTraits(t *testing.T) {
 
 	fleet, ok := (*result).(*EntityManagementFleetEntity)
 	require.True(t, ok)
-	assert.Equal(t, EntityManagementFleetAgentControlModeTypes.CONFIG_ONLY, fleet.Traits.AgentControlMode)
+	assert.Equal(t, EntityManagementFleetAgentControlModeTypes.CONFIG_AGENTS_ONLY, fleet.Traits.AgentControlMode)
 	assert.Equal(t, []EntityManagementFleetProduct{EntityManagementFleetProductTypes.PIPELINE_CONTROL_GATEWAY}, fleet.Traits.Products)
 }
 
