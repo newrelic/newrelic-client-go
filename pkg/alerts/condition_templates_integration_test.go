@@ -4,6 +4,7 @@
 package alerts
 
 import (
+	"errors"
 	"fmt"
 	"testing"
 	"time"
@@ -92,7 +93,7 @@ func TestIntegrationCreateConditionFromTemplate(t *testing.T) {
 	request, err := client.CreateConditionFromTemplate(testAccountID, policy.ID,
 		AlertsConditionTemplateReferenceInput{ID: template.ID, Version: template.Version},
 		AlertsConditionInput{Name: &conditionName})
-	require.NoError(t, err)
+	requireNoGraphQLError(t, err)
 	require.NotNil(t, request)
 	require.NotEmpty(t, request.RequestID)
 
@@ -178,6 +179,23 @@ func responseTimeTemplate(t *testing.T, client Alerts, accountID int) AlertsCond
 	}
 	require.FailNow(t, "the response time standard has no new_relic template")
 	return AlertsConditionTemplate{}
+}
+
+// requireNoGraphQLError fails the test if err is set, naming the fields NerdGraph rejected: err's message
+// leaves them out.
+func requireNoGraphQLError(t *testing.T, err error) {
+	t.Helper()
+
+	var validationErrors []string
+	var graphQLErr *GraphQLErrorResponse
+	if errors.As(err, &graphQLErr) {
+		for _, e := range graphQLErr.Errors {
+			for _, v := range e.Extensions.ValidationErrors {
+				validationErrors = append(validationErrors, fmt.Sprintf("%s: %s", v.Name, v.Reason))
+			}
+		}
+	}
+	require.NoError(t, err, "validation errors: %v", validationErrors)
 }
 
 // waitForConditionRequest polls a condition create request until it's no longer in progress.
