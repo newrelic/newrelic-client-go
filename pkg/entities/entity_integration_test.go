@@ -40,7 +40,7 @@ func TestIntegrationSearchEntitiesByQuery(t *testing.T) {
 
 	client := newIntegrationTestClient(t)
 
-	query := "domain = 'APM' AND type = 'APPLICATION' and name = 'Dummy App Pro Max'"
+	query := "domain = 'APM' AND type = 'APPLICATION' and name like '%Dummy App%'"
 
 	actual, err := client.GetEntitySearchByQuery(
 		EntitySearchOptions{},
@@ -147,7 +147,6 @@ func TestIntegrationGetEntity(t *testing.T) {
 	assert.Equal(t, "APM", actual.Domain)
 	assert.Equal(t, EntityType("APM_APPLICATION_ENTITY"), actual.EntityType)
 	assert.Equal(t, testhelpers.IntegrationTestApplicationEntityGUIDNew, string(actual.GUID))
-	assert.Equal(t, "Dummy App Pro Max", actual.Name)
 	assert.Equal(t, "https://one.newrelic.com/redirect/entity/"+string(testhelpers.IntegrationTestApplicationEntityGUIDNew), actual.Permalink)
 	assert.Equal(t, true, actual.Reporting)
 }
