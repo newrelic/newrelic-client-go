@@ -21,7 +21,7 @@ const EntityRelationshipTestSourceEntityGUID = "Mzk1NzUyNHxNT0JJTEV8QVBQTElDQVRJ
 const EntityRelationshipTestTargetEntityGUID = "Mzk1NzUyNHxNT0JJTEV8QVBQTElDQVRJT058NjAxNjk5NDk4"
 
 // name of the APM Application with the GUID IntegrationTestApplicationEntityGUIDNew
-const IntegrationTestApplicationEntityNameNew = "Dummy App Pro Max"
+const IntegrationTestApplicationEntityNameNew = "Dummy App - Vande Bharat 2026"
 
 // Our integration test account ID (v2 account)
 const IntegrationTestAccountID = 3806526
