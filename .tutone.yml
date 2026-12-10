@@ -1191,6 +1191,12 @@ packages:
         field_type_override: "*AiNotificationsCredentialsInput"
       - name: AiNotificationsCustomHeadersAuthInput
         field_type_override: "*AiNotificationsCustomHeadersAuthInput"
+      - name: AiNotificationsBasicAuthInput
+        field_type_override: "*AiNotificationsBasicAuthInput"
+      - name: AiNotificationsOAuth2AuthInput
+        field_type_override: "*AiNotificationsOAuth2AuthInput"
+      - name: AiNotificationsTokenAuthInput
+        field_type_override: "*AiNotificationsTokenAuthInput"
       - name: AiNotificationsSecureUrlInput
         field_type_override: "*AiNotificationsSecureURLInput"
       - name: AiNotificationsSecureUrlUpdate
@@ -1229,9 +1235,7 @@ packages:
 
       # --- Auth input types ---
       - name: AiNotificationsAuthType
-      - name: AiNotificationsBasicAuthInput
-      - name: AiNotificationsOAuth2AuthInput
-      - name: AiNotificationsTokenAuthInput
+      - name: AiNotificationsOAuth2GrantType
       - name: AiNotificationsCustomHeaderInput
       - name: AiNotificationsCustomHeader
 
