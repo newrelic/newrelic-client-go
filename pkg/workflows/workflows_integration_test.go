@@ -491,7 +491,7 @@ func createTestChannel(t *testing.T, accountID int) (*notifications.AiNotificati
 	}
 	destination.Auth = &notifications.AiNotificationsCredentialsInput{
 		Type: notifications.AiNotificationsAuthTypeTypes.TOKEN,
-		Token: notifications.AiNotificationsTokenAuthInput{
+		Token: &notifications.AiNotificationsTokenAuthInput{
 			Token:  "Token",
 			Prefix: "Bearer",
 		},
