@@ -1,3 +1,8 @@
+<a name="v2.101.0"></a>
+## [v2.101.0] - 2026-12-10
+### Features
+- **workloads:** expose resources to go client ([#1531](https://github.com/newrelic/newrelic-client-go/issues/1531))
+
 <a name="v2.100.0"></a>
 ## [v2.100.0] - 2026-12-09
 ### Features
@@ -2450,7 +2455,8 @@
 - extract paging implementation
 - rename packages for clarity, promote Config to the public package
 
-[Unreleased]: https://github.com/newrelic/newrelic-client-go/compare/v2.100.0...HEAD
+[Unreleased]: https://github.com/newrelic/newrelic-client-go/compare/v2.101.0...HEAD
+[v2.101.0]: https://github.com/newrelic/newrelic-client-go/compare/v2.100.0...v2.101.0
 [v2.100.0]: https://github.com/newrelic/newrelic-client-go/compare/v2.99.0...v2.100.0
 [v2.99.0]: https://github.com/newrelic/newrelic-client-go/compare/v2.98.0...v2.99.0
 [v2.98.0]: https://github.com/newrelic/newrelic-client-go/compare/v2.97.7...v2.98.0
