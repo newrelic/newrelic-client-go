@@ -321,6 +321,7 @@ type RawConfiguration struct {
 	Tooltip           *DashboardWidgetTooltip           `json:"tooltip,omitempty"`
 	BillboardSettings *DashboardWidgetBillboardSettings `json:"billboardSettings,omitempty"`
 	ChartStyles       *DashboardWidgetChartStyles       `json:"chartStyles,omitempty"`
+	Formulas          []*DashboardWidgetFormula         `json:"formulas,omitempty"`
 }
 
 // RawConfigurationPlatformOptions represents platform widget options
@@ -410,6 +411,12 @@ type DashboardWidgetChartStyles struct {
 
 type DashboardWidgetChartStylesGradient struct {
 	Enabled bool `json:"enabled,omitempty"`
+}
+
+// DashboardWidgetFormula represents an arithmetic formula combining one or more data series in a widget.
+type DashboardWidgetFormula struct {
+	Expression string `json:"expression"`
+	Alias      string `json:"alias,omitempty"`
 }
 
 // DashboardLineInterpolationType represents an option for line chart interpolation.
