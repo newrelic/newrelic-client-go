@@ -5387,6 +5387,8 @@ type DashboardVariableOptions struct {
 	IgnoreTimeRange bool `json:"ignoreTimeRange,omitempty"`
 	// Determines whether or not an Apply action will be shown when selecting multiple values in ENUM and NRQL variables.
 	ShowApplyAction bool `json:"showApplyAction,omitempty"`
+	// With this turned on, the variable will be hidden on the variables bar.
+	HiddenOnVariablesBar bool `json:"hiddenOnVariablesBar,omitempty"`
 }
 
 // DashboardWidget - Widgets in a Dashboard Page.
@@ -5405,6 +5407,15 @@ type DashboardWidget struct {
 	Title string `json:"title,omitempty"`
 	// Specifies how this widget will be visualized.
 	Visualization DashboardWidgetVisualization `json:"visualization"`
+	// A description of the widget.
+	Description string `json:"description,omitempty"`
+	// Link configuration for the widget. The URL is available via Link.URL.
+	Link *DashboardWidgetLink `json:"link,omitempty"`
+}
+
+// DashboardWidgetLink represents the link object returned on a DashboardWidget entity.
+type DashboardWidgetLink struct {
+	URL string `json:"url,omitempty"`
 }
 
 // special
@@ -5463,6 +5474,16 @@ func (x *DashboardWidget) UnmarshalJSON(b []byte) error {
 			}
 		case "title":
 			err = json.Unmarshal(*v, &x.Title)
+			if err != nil {
+				return err
+			}
+		case "description":
+			err = json.Unmarshal(*v, &x.Description)
+			if err != nil {
+				return err
+			}
+		case "link":
+			err = json.Unmarshal(*v, &x.Link)
 			if err != nil {
 				return err
 			}
