@@ -1,5 +1,10 @@
+<a name="v2.102.0"></a>
+## [v2.102.0] - 2026-12-14
+### Features
+- **dashboards:** add DashboardWidgetFormula type and integration test for arithmetic operations
+
 <a name="v2.101.0"></a>
-## [v2.101.0] - 2026-12-10
+## [v2.101.0] - 2026-12-11
 ### Features
 - **workloads:** expose resources to go client ([#1531](https://github.com/newrelic/newrelic-client-go/issues/1531))
 
@@ -2455,7 +2460,8 @@
 - extract paging implementation
 - rename packages for clarity, promote Config to the public package
 
-[Unreleased]: https://github.com/newrelic/newrelic-client-go/compare/v2.101.0...HEAD
+[Unreleased]: https://github.com/newrelic/newrelic-client-go/compare/v2.102.0...HEAD
+[v2.102.0]: https://github.com/newrelic/newrelic-client-go/compare/v2.101.0...v2.102.0
 [v2.101.0]: https://github.com/newrelic/newrelic-client-go/compare/v2.100.0...v2.101.0
 [v2.100.0]: https://github.com/newrelic/newrelic-client-go/compare/v2.99.0...v2.100.0
 [v2.99.0]: https://github.com/newrelic/newrelic-client-go/compare/v2.98.0...v2.99.0
