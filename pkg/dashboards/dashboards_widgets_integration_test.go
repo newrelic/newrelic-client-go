@@ -334,3 +334,133 @@ func TestIntegrationDashboard_EmptyPage(t *testing.T) {
 	assert.Equal(t, 0, len(delRes.Errors))
 	assert.Equal(t, DashboardDeleteResultStatusTypes.SUCCESS, delRes.Status)
 }
+
+// TestIntegrationDashboard_Formulas verifies that DashboardWidgetFormula round-trips
+// correctly through DashboardCreate / GetDashboardEntity / DashboardUpdate / DashboardDelete.
+func TestIntegrationDashboard_Formulas(t *testing.T) {
+	t.Parallel()
+
+	testAccountID, err := mock.GetTestAccountID()
+	if err != nil {
+		t.Skipf("%s", err)
+	}
+
+	client := newIntegrationTestClient(t)
+
+	dashboardName := "newrelic-client-go test-dashboard-formulas-" + mock.RandSeq(5)
+
+	rawConfig := RawConfiguration{
+		NRQLQueries: []DashboardWidgetNRQLQueryInput{
+			{
+				AccountID: testAccountID,
+				Query:     "FROM Transaction SELECT count(*) AS requests TIMESERIES SINCE 1 hour ago",
+			},
+			{
+				AccountID: testAccountID,
+				Query:     "FROM Transaction SELECT filter(count(*), WHERE error IS true) AS errors TIMESERIES SINCE 1 hour ago",
+			},
+		},
+		Formulas: []*DashboardWidgetFormula{
+			{Expression: "errors / requests * 100", Alias: "Error Rate %"},
+		},
+	}
+	rawConfigJSON, _ := json.Marshal(rawConfig)
+
+	dashboardInput := DashboardInput{
+		Name:        dashboardName,
+		Permissions: entities.DashboardPermissionsTypes.PRIVATE,
+		Pages: []DashboardPageInput{
+			{
+				Name: "Formula Tests",
+				Widgets: []DashboardWidgetInput{
+					{
+						Title: "Line Widget with Formula",
+						Configuration: DashboardWidgetConfigurationInput{
+							Line: &DashboardLineWidgetConfigurationInput{
+								NRQLQueries: []DashboardWidgetNRQLQueryInput{
+									{
+										AccountID: testAccountID,
+										Query:     "FROM Transaction SELECT count(*) AS requests TIMESERIES SINCE 1 hour ago",
+									},
+									{
+										AccountID: testAccountID,
+										Query:     "FROM Transaction SELECT filter(count(*), WHERE error IS true) AS errors TIMESERIES SINCE 1 hour ago",
+									},
+								},
+							},
+						},
+						RawConfiguration: rawConfigJSON,
+					},
+				},
+			},
+		},
+	}
+
+	// Create
+	result, err := client.DashboardCreate(testAccountID, dashboardInput)
+	require.NoError(t, err)
+	require.NotNil(t, result)
+	assert.Equal(t, 0, len(result.Errors))
+	require.NotNil(t, result.EntityResult.GUID)
+	dashGUID := result.EntityResult.GUID
+
+	// Read back and verify formulas round-trip
+	dash, err := client.GetDashboardEntity(dashGUID)
+	require.NoError(t, err)
+	require.NotNil(t, dash)
+	require.Equal(t, 1, len(dash.Pages))
+	require.Equal(t, 1, len(dash.Pages[0].Widgets))
+
+	var got RawConfiguration
+	err = json.Unmarshal(dash.Pages[0].Widgets[0].RawConfiguration, &got)
+	require.NoError(t, err)
+	require.Len(t, got.Formulas, 1)
+	assert.Equal(t, "errors / requests * 100", got.Formulas[0].Expression)
+	assert.Equal(t, "Error Rate %", got.Formulas[0].Alias)
+
+	// Update — change expression and clear alias
+	updatedRawConfig := RawConfiguration{
+		NRQLQueries: rawConfig.NRQLQueries,
+		Formulas: []*DashboardWidgetFormula{
+			{Expression: "errors / requests"},
+		},
+	}
+	updatedRawConfigJSON, _ := json.Marshal(updatedRawConfig)
+
+	updatedInput := DashboardInput{
+		Name:        dashboardName,
+		Permissions: result.EntityResult.Permissions,
+		Pages: []DashboardPageInput{
+			{
+				Name: "Formula Tests",
+				Widgets: []DashboardWidgetInput{
+					{
+						Title:            "Line Widget with Updated Formula",
+						Configuration:    dashboardInput.Pages[0].Widgets[0].Configuration,
+						RawConfiguration: updatedRawConfigJSON,
+					},
+				},
+			},
+		},
+	}
+
+	upDash, err := client.DashboardUpdate(updatedInput, dashGUID)
+	require.NoError(t, err)
+	require.NotNil(t, upDash)
+	require.Equal(t, 1, len(upDash.EntityResult.Pages))
+	require.Equal(t, 1, len(upDash.EntityResult.Pages[0].Widgets))
+
+	var updatedGot RawConfiguration
+	err = json.Unmarshal(upDash.EntityResult.Pages[0].Widgets[0].RawConfiguration, &updatedGot)
+	require.NoError(t, err)
+	require.Len(t, updatedGot.Formulas, 1)
+	assert.Equal(t, "errors / requests", updatedGot.Formulas[0].Expression)
+	assert.Equal(t, "", updatedGot.Formulas[0].Alias)
+
+	// Delete
+	delRes, err := client.DashboardDelete(dashGUID)
+	require.NoError(t, err)
+	require.NotNil(t, delRes)
+	assert.Equal(t, 0, len(delRes.Errors))
+	assert.Equal(t, DashboardDeleteResultStatusTypes.SUCCESS, delRes.Status)
+}

@@ -324,6 +324,7 @@ type RawConfiguration struct {
 	HiddenColumns      []*DashboardWidgetHiddenColumn    `json:"hiddenColumns,omitempty"`
 	ChartTypes         *DashboardWidgetChartTypes        `json:"chartTypes,omitempty"`
 	UnstableChartTypes *DashboardWidgetChartTypes        `json:"UNSTABLE_chartTypes,omitempty"`
+	Formulas           []*DashboardWidgetFormula         `json:"formulas,omitempty"`
 }
 
 // RawConfigurationPlatformOptions represents platform widget options
@@ -439,6 +440,12 @@ type DashboardWidgetChartStylesPointTypes struct {
 type DashboardWidgetChartStylesPointTypeOverride struct {
 	SeriesName string `json:"seriesName,omitempty"`
 	PointType  string `json:"pointType,omitempty"`
+}
+
+// DashboardWidgetFormula represents an arithmetic formula combining one or more data series in a widget.
+type DashboardWidgetFormula struct {
+	Expression string `json:"expression"`
+	Alias      string `json:"alias,omitempty"`
 }
 
 // DashboardLineInterpolationType represents an option for line chart interpolation.
