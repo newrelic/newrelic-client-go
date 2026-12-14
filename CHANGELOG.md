@@ -1,3 +1,8 @@
+<a name="v2.102.1"></a>
+## [v2.102.1] - 2026-12-14
+### Bug Fixes
+- **dashboards:** add widget description, linkedUrl, scale, hiddenColumns, chartTypes, lineWidths, pointTypes, colorPalette, groupColorMode, hiddenOnVariablesBar ([#1528](https://github.com/newrelic/newrelic-client-go/issues/1528))
+
 <a name="v2.102.0"></a>
 ## [v2.102.0] - 2026-12-14
 ### Features
@@ -2460,7 +2465,8 @@
 - extract paging implementation
 - rename packages for clarity, promote Config to the public package
 
-[Unreleased]: https://github.com/newrelic/newrelic-client-go/compare/v2.102.0...HEAD
+[Unreleased]: https://github.com/newrelic/newrelic-client-go/compare/v2.102.1...HEAD
+[v2.102.1]: https://github.com/newrelic/newrelic-client-go/compare/v2.102.0...v2.102.1
 [v2.102.0]: https://github.com/newrelic/newrelic-client-go/compare/v2.101.0...v2.102.0
 [v2.101.0]: https://github.com/newrelic/newrelic-client-go/compare/v2.100.0...v2.101.0
 [v2.100.0]: https://github.com/newrelic/newrelic-client-go/compare/v2.99.0...v2.100.0
