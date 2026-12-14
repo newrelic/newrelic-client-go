@@ -66,6 +66,8 @@ const DashboardCreateMutation = `mutation(
 		name
 		owner {
 			email
+			id
+			type
 			userId
 		}
 		pages {
@@ -75,6 +77,8 @@ const DashboardCreateMutation = `mutation(
 			name
 			owner {
 				email
+				id
+				type
 				userId
 			}
 			updatedAt
@@ -124,12 +128,16 @@ const DashboardCreateMutation = `mutation(
 						}
 					}
 				}
+				description
 				id
 				layout {
 					column
 					height
 					row
 					width
+				}
+				link {
+					url
 				}
 				linkedEntities {
 					__typename
@@ -166,6 +174,7 @@ const DashboardCreateMutation = `mutation(
 									name
 								}
 								badEvents {
+									facets
 									from
 									select {
 										attribute
@@ -175,6 +184,7 @@ const DashboardCreateMutation = `mutation(
 									where
 								}
 								goodEvents {
+									facets
 									from
 									select {
 										attribute
@@ -184,6 +194,7 @@ const DashboardCreateMutation = `mutation(
 									where
 								}
 								validEvents {
+									facets
 									from
 									select {
 										attribute
@@ -195,6 +206,32 @@ const DashboardCreateMutation = `mutation(
 							}
 							guid
 							id
+							metadata {
+								createdAt
+								createdBy {
+									__typename
+									id
+									type
+									... on ServiceLevelSystemIdentityActor {
+										__typename
+									}
+									... on ServiceLevelUserActor {
+										__typename
+									}
+								}
+								updatedAt
+								updatedBy {
+									__typename
+									id
+									type
+									... on ServiceLevelSystemIdentityActor {
+										__typename
+									}
+									... on ServiceLevelUserActor {
+										__typename
+									}
+								}
+							}
 							name
 							objectives {
 								description
@@ -287,6 +324,7 @@ const DashboardCreateMutation = `mutation(
 										name
 									}
 									badEvents {
+										facets
 										from
 										select {
 											attribute
@@ -296,6 +334,7 @@ const DashboardCreateMutation = `mutation(
 										where
 									}
 									goodEvents {
+										facets
 										from
 										select {
 											attribute
@@ -305,6 +344,7 @@ const DashboardCreateMutation = `mutation(
 										where
 									}
 									validEvents {
+										facets
 										from
 										select {
 											attribute
@@ -316,6 +356,32 @@ const DashboardCreateMutation = `mutation(
 								}
 								guid
 								id
+								metadata {
+									createdAt
+									createdBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+									updatedAt
+									updatedBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+								}
 								name
 								objectives {
 									description
@@ -389,6 +455,7 @@ const DashboardCreateMutation = `mutation(
 										name
 									}
 									badEvents {
+										facets
 										from
 										select {
 											attribute
@@ -398,6 +465,7 @@ const DashboardCreateMutation = `mutation(
 										where
 									}
 									goodEvents {
+										facets
 										from
 										select {
 											attribute
@@ -407,6 +475,7 @@ const DashboardCreateMutation = `mutation(
 										where
 									}
 									validEvents {
+										facets
 										from
 										select {
 											attribute
@@ -418,6 +487,32 @@ const DashboardCreateMutation = `mutation(
 								}
 								guid
 								id
+								metadata {
+									createdAt
+									createdBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+									updatedAt
+									updatedBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+								}
 								name
 								objectives {
 									description
@@ -491,6 +586,7 @@ const DashboardCreateMutation = `mutation(
 										name
 									}
 									badEvents {
+										facets
 										from
 										select {
 											attribute
@@ -500,6 +596,7 @@ const DashboardCreateMutation = `mutation(
 										where
 									}
 									goodEvents {
+										facets
 										from
 										select {
 											attribute
@@ -509,6 +606,7 @@ const DashboardCreateMutation = `mutation(
 										where
 									}
 									validEvents {
+										facets
 										from
 										select {
 											attribute
@@ -520,6 +618,32 @@ const DashboardCreateMutation = `mutation(
 								}
 								guid
 								id
+								metadata {
+									createdAt
+									createdBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+									updatedAt
+									updatedBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+								}
 								name
 								objectives {
 									description
@@ -605,6 +729,7 @@ const DashboardCreateMutation = `mutation(
 										name
 									}
 									badEvents {
+										facets
 										from
 										select {
 											attribute
@@ -614,6 +739,7 @@ const DashboardCreateMutation = `mutation(
 										where
 									}
 									goodEvents {
+										facets
 										from
 										select {
 											attribute
@@ -623,6 +749,7 @@ const DashboardCreateMutation = `mutation(
 										where
 									}
 									validEvents {
+										facets
 										from
 										select {
 											attribute
@@ -634,6 +761,32 @@ const DashboardCreateMutation = `mutation(
 								}
 								guid
 								id
+								metadata {
+									createdAt
+									createdBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+									updatedAt
+									updatedBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+								}
 								name
 								objectives {
 									description
@@ -692,6 +845,8 @@ const DashboardCreateMutation = `mutation(
 						dashboardParentGuid
 						owner {
 							email
+							id
+							type
 							userId
 						}
 						permissions
@@ -712,6 +867,7 @@ const DashboardCreateMutation = `mutation(
 										name
 									}
 									badEvents {
+										facets
 										from
 										select {
 											attribute
@@ -721,6 +877,7 @@ const DashboardCreateMutation = `mutation(
 										where
 									}
 									goodEvents {
+										facets
 										from
 										select {
 											attribute
@@ -730,6 +887,7 @@ const DashboardCreateMutation = `mutation(
 										where
 									}
 									validEvents {
+										facets
 										from
 										select {
 											attribute
@@ -741,6 +899,32 @@ const DashboardCreateMutation = `mutation(
 								}
 								guid
 								id
+								metadata {
+									createdAt
+									createdBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+									updatedAt
+									updatedBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+								}
 								name
 								objectives {
 									description
@@ -809,6 +993,7 @@ const DashboardCreateMutation = `mutation(
 										name
 									}
 									badEvents {
+										facets
 										from
 										select {
 											attribute
@@ -818,6 +1003,7 @@ const DashboardCreateMutation = `mutation(
 										where
 									}
 									goodEvents {
+										facets
 										from
 										select {
 											attribute
@@ -827,6 +1013,7 @@ const DashboardCreateMutation = `mutation(
 										where
 									}
 									validEvents {
+										facets
 										from
 										select {
 											attribute
@@ -838,6 +1025,32 @@ const DashboardCreateMutation = `mutation(
 								}
 								guid
 								id
+								metadata {
+									createdAt
+									createdBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+									updatedAt
+									updatedBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+								}
 								name
 								objectives {
 									description
@@ -905,6 +1118,7 @@ const DashboardCreateMutation = `mutation(
 										name
 									}
 									badEvents {
+										facets
 										from
 										select {
 											attribute
@@ -914,6 +1128,7 @@ const DashboardCreateMutation = `mutation(
 										where
 									}
 									goodEvents {
+										facets
 										from
 										select {
 											attribute
@@ -923,6 +1138,7 @@ const DashboardCreateMutation = `mutation(
 										where
 									}
 									validEvents {
+										facets
 										from
 										select {
 											attribute
@@ -934,6 +1150,32 @@ const DashboardCreateMutation = `mutation(
 								}
 								guid
 								id
+								metadata {
+									createdAt
+									createdBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+									updatedAt
+									updatedBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+								}
 								name
 								objectives {
 									description
@@ -1002,6 +1244,7 @@ const DashboardCreateMutation = `mutation(
 										name
 									}
 									badEvents {
+										facets
 										from
 										select {
 											attribute
@@ -1011,6 +1254,7 @@ const DashboardCreateMutation = `mutation(
 										where
 									}
 									goodEvents {
+										facets
 										from
 										select {
 											attribute
@@ -1020,6 +1264,7 @@ const DashboardCreateMutation = `mutation(
 										where
 									}
 									validEvents {
+										facets
 										from
 										select {
 											attribute
@@ -1031,6 +1276,32 @@ const DashboardCreateMutation = `mutation(
 								}
 								guid
 								id
+								metadata {
+									createdAt
+									createdBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+									updatedAt
+									updatedBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+								}
 								name
 								objectives {
 									description
@@ -1100,6 +1371,7 @@ const DashboardCreateMutation = `mutation(
 										name
 									}
 									badEvents {
+										facets
 										from
 										select {
 											attribute
@@ -1109,6 +1381,7 @@ const DashboardCreateMutation = `mutation(
 										where
 									}
 									goodEvents {
+										facets
 										from
 										select {
 											attribute
@@ -1118,6 +1391,7 @@ const DashboardCreateMutation = `mutation(
 										where
 									}
 									validEvents {
+										facets
 										from
 										select {
 											attribute
@@ -1129,6 +1403,32 @@ const DashboardCreateMutation = `mutation(
 								}
 								guid
 								id
+								metadata {
+									createdAt
+									createdBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+									updatedAt
+									updatedBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+								}
 								name
 								objectives {
 									description
@@ -1204,6 +1504,7 @@ const DashboardCreateMutation = `mutation(
 										name
 									}
 									badEvents {
+										facets
 										from
 										select {
 											attribute
@@ -1213,6 +1514,7 @@ const DashboardCreateMutation = `mutation(
 										where
 									}
 									goodEvents {
+										facets
 										from
 										select {
 											attribute
@@ -1222,6 +1524,7 @@ const DashboardCreateMutation = `mutation(
 										where
 									}
 									validEvents {
+										facets
 										from
 										select {
 											attribute
@@ -1233,6 +1536,32 @@ const DashboardCreateMutation = `mutation(
 								}
 								guid
 								id
+								metadata {
+									createdAt
+									createdBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+									updatedAt
+									updatedBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+								}
 								name
 								objectives {
 									description
@@ -1300,6 +1629,7 @@ const DashboardCreateMutation = `mutation(
 										name
 									}
 									badEvents {
+										facets
 										from
 										select {
 											attribute
@@ -1309,6 +1639,7 @@ const DashboardCreateMutation = `mutation(
 										where
 									}
 									goodEvents {
+										facets
 										from
 										select {
 											attribute
@@ -1318,6 +1649,7 @@ const DashboardCreateMutation = `mutation(
 										where
 									}
 									validEvents {
+										facets
 										from
 										select {
 											attribute
@@ -1329,6 +1661,32 @@ const DashboardCreateMutation = `mutation(
 								}
 								guid
 								id
+								metadata {
+									createdAt
+									createdBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+									updatedAt
+									updatedBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+								}
 								name
 								objectives {
 									description
@@ -1409,6 +1767,7 @@ const DashboardCreateMutation = `mutation(
 										name
 									}
 									badEvents {
+										facets
 										from
 										select {
 											attribute
@@ -1418,6 +1777,7 @@ const DashboardCreateMutation = `mutation(
 										where
 									}
 									goodEvents {
+										facets
 										from
 										select {
 											attribute
@@ -1427,6 +1787,7 @@ const DashboardCreateMutation = `mutation(
 										where
 									}
 									validEvents {
+										facets
 										from
 										select {
 											attribute
@@ -1438,6 +1799,32 @@ const DashboardCreateMutation = `mutation(
 								}
 								guid
 								id
+								metadata {
+									createdAt
+									createdBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+									updatedAt
+									updatedBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+								}
 								name
 								objectives {
 									description
@@ -1511,6 +1898,7 @@ const DashboardCreateMutation = `mutation(
 										name
 									}
 									badEvents {
+										facets
 										from
 										select {
 											attribute
@@ -1520,6 +1908,7 @@ const DashboardCreateMutation = `mutation(
 										where
 									}
 									goodEvents {
+										facets
 										from
 										select {
 											attribute
@@ -1529,6 +1918,7 @@ const DashboardCreateMutation = `mutation(
 										where
 									}
 									validEvents {
+										facets
 										from
 										select {
 											attribute
@@ -1540,6 +1930,32 @@ const DashboardCreateMutation = `mutation(
 								}
 								guid
 								id
+								metadata {
+									createdAt
+									createdBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+									updatedAt
+									updatedBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+								}
 								name
 								objectives {
 									description
@@ -1618,6 +2034,7 @@ const DashboardCreateMutation = `mutation(
 										name
 									}
 									badEvents {
+										facets
 										from
 										select {
 											attribute
@@ -1627,6 +2044,7 @@ const DashboardCreateMutation = `mutation(
 										where
 									}
 									goodEvents {
+										facets
 										from
 										select {
 											attribute
@@ -1636,6 +2054,7 @@ const DashboardCreateMutation = `mutation(
 										where
 									}
 									validEvents {
+										facets
 										from
 										select {
 											attribute
@@ -1647,6 +2066,32 @@ const DashboardCreateMutation = `mutation(
 								}
 								guid
 								id
+								metadata {
+									createdAt
+									createdBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+									updatedAt
+									updatedBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+								}
 								name
 								objectives {
 									description
@@ -1714,6 +2159,7 @@ const DashboardCreateMutation = `mutation(
 										name
 									}
 									badEvents {
+										facets
 										from
 										select {
 											attribute
@@ -1723,6 +2169,7 @@ const DashboardCreateMutation = `mutation(
 										where
 									}
 									goodEvents {
+										facets
 										from
 										select {
 											attribute
@@ -1732,6 +2179,7 @@ const DashboardCreateMutation = `mutation(
 										where
 									}
 									validEvents {
+										facets
 										from
 										select {
 											attribute
@@ -1743,6 +2191,32 @@ const DashboardCreateMutation = `mutation(
 								}
 								guid
 								id
+								metadata {
+									createdAt
+									createdBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+									updatedAt
+									updatedBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+								}
 								name
 								objectives {
 									description
@@ -1810,6 +2284,7 @@ const DashboardCreateMutation = `mutation(
 										name
 									}
 									badEvents {
+										facets
 										from
 										select {
 											attribute
@@ -1819,6 +2294,7 @@ const DashboardCreateMutation = `mutation(
 										where
 									}
 									goodEvents {
+										facets
 										from
 										select {
 											attribute
@@ -1828,6 +2304,7 @@ const DashboardCreateMutation = `mutation(
 										where
 									}
 									validEvents {
+										facets
 										from
 										select {
 											attribute
@@ -1839,6 +2316,32 @@ const DashboardCreateMutation = `mutation(
 								}
 								guid
 								id
+								metadata {
+									createdAt
+									createdBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+									updatedAt
+									updatedBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+								}
 								name
 								objectives {
 									description
@@ -1906,6 +2409,7 @@ const DashboardCreateMutation = `mutation(
 										name
 									}
 									badEvents {
+										facets
 										from
 										select {
 											attribute
@@ -1915,6 +2419,7 @@ const DashboardCreateMutation = `mutation(
 										where
 									}
 									goodEvents {
+										facets
 										from
 										select {
 											attribute
@@ -1924,6 +2429,7 @@ const DashboardCreateMutation = `mutation(
 										where
 									}
 									validEvents {
+										facets
 										from
 										select {
 											attribute
@@ -1935,6 +2441,32 @@ const DashboardCreateMutation = `mutation(
 								}
 								guid
 								id
+								metadata {
+									createdAt
+									createdBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+									updatedAt
+									updatedBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+								}
 								name
 								objectives {
 									description
@@ -2009,6 +2541,7 @@ const DashboardCreateMutation = `mutation(
 										name
 									}
 									badEvents {
+										facets
 										from
 										select {
 											attribute
@@ -2018,6 +2551,7 @@ const DashboardCreateMutation = `mutation(
 										where
 									}
 									goodEvents {
+										facets
 										from
 										select {
 											attribute
@@ -2027,6 +2561,7 @@ const DashboardCreateMutation = `mutation(
 										where
 									}
 									validEvents {
+										facets
 										from
 										select {
 											attribute
@@ -2038,6 +2573,32 @@ const DashboardCreateMutation = `mutation(
 								}
 								guid
 								id
+								metadata {
+									createdAt
+									createdBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+									updatedAt
+									updatedBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+								}
 								name
 								objectives {
 									description
@@ -2091,7 +2652,6 @@ const DashboardCreateMutation = `mutation(
 				}
 				rawConfiguration
 				title
-				description
 				visualization {
 					id
 				}
@@ -2120,9 +2680,9 @@ const DashboardCreateMutation = `mutation(
 			}
 			options {
 				excluded
+				hiddenOnVariablesBar
 				ignoreTimeRange
 				showApplyAction
-				hiddenOnVariablesBar
 			}
 			replacementStrategy
 			title
@@ -2246,6 +2806,8 @@ const DashboardUpdateMutation = `mutation(
 		name
 		owner {
 			email
+			id
+			type
 			userId
 		}
 		pages {
@@ -2255,6 +2817,8 @@ const DashboardUpdateMutation = `mutation(
 			name
 			owner {
 				email
+				id
+				type
 				userId
 			}
 			updatedAt
@@ -2304,12 +2868,16 @@ const DashboardUpdateMutation = `mutation(
 						}
 					}
 				}
+				description
 				id
 				layout {
 					column
 					height
 					row
 					width
+				}
+				link {
+					url
 				}
 				linkedEntities {
 					__typename
@@ -2346,6 +2914,7 @@ const DashboardUpdateMutation = `mutation(
 									name
 								}
 								badEvents {
+									facets
 									from
 									select {
 										attribute
@@ -2355,6 +2924,7 @@ const DashboardUpdateMutation = `mutation(
 									where
 								}
 								goodEvents {
+									facets
 									from
 									select {
 										attribute
@@ -2364,6 +2934,7 @@ const DashboardUpdateMutation = `mutation(
 									where
 								}
 								validEvents {
+									facets
 									from
 									select {
 										attribute
@@ -2375,6 +2946,32 @@ const DashboardUpdateMutation = `mutation(
 							}
 							guid
 							id
+							metadata {
+								createdAt
+								createdBy {
+									__typename
+									id
+									type
+									... on ServiceLevelSystemIdentityActor {
+										__typename
+									}
+									... on ServiceLevelUserActor {
+										__typename
+									}
+								}
+								updatedAt
+								updatedBy {
+									__typename
+									id
+									type
+									... on ServiceLevelSystemIdentityActor {
+										__typename
+									}
+									... on ServiceLevelUserActor {
+										__typename
+									}
+								}
+							}
 							name
 							objectives {
 								description
@@ -2467,6 +3064,7 @@ const DashboardUpdateMutation = `mutation(
 										name
 									}
 									badEvents {
+										facets
 										from
 										select {
 											attribute
@@ -2476,6 +3074,7 @@ const DashboardUpdateMutation = `mutation(
 										where
 									}
 									goodEvents {
+										facets
 										from
 										select {
 											attribute
@@ -2485,6 +3084,7 @@ const DashboardUpdateMutation = `mutation(
 										where
 									}
 									validEvents {
+										facets
 										from
 										select {
 											attribute
@@ -2496,6 +3096,32 @@ const DashboardUpdateMutation = `mutation(
 								}
 								guid
 								id
+								metadata {
+									createdAt
+									createdBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+									updatedAt
+									updatedBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+								}
 								name
 								objectives {
 									description
@@ -2569,6 +3195,7 @@ const DashboardUpdateMutation = `mutation(
 										name
 									}
 									badEvents {
+										facets
 										from
 										select {
 											attribute
@@ -2578,6 +3205,7 @@ const DashboardUpdateMutation = `mutation(
 										where
 									}
 									goodEvents {
+										facets
 										from
 										select {
 											attribute
@@ -2587,6 +3215,7 @@ const DashboardUpdateMutation = `mutation(
 										where
 									}
 									validEvents {
+										facets
 										from
 										select {
 											attribute
@@ -2598,6 +3227,32 @@ const DashboardUpdateMutation = `mutation(
 								}
 								guid
 								id
+								metadata {
+									createdAt
+									createdBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+									updatedAt
+									updatedBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+								}
 								name
 								objectives {
 									description
@@ -2671,6 +3326,7 @@ const DashboardUpdateMutation = `mutation(
 										name
 									}
 									badEvents {
+										facets
 										from
 										select {
 											attribute
@@ -2680,6 +3336,7 @@ const DashboardUpdateMutation = `mutation(
 										where
 									}
 									goodEvents {
+										facets
 										from
 										select {
 											attribute
@@ -2689,6 +3346,7 @@ const DashboardUpdateMutation = `mutation(
 										where
 									}
 									validEvents {
+										facets
 										from
 										select {
 											attribute
@@ -2700,6 +3358,32 @@ const DashboardUpdateMutation = `mutation(
 								}
 								guid
 								id
+								metadata {
+									createdAt
+									createdBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+									updatedAt
+									updatedBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+								}
 								name
 								objectives {
 									description
@@ -2785,6 +3469,7 @@ const DashboardUpdateMutation = `mutation(
 										name
 									}
 									badEvents {
+										facets
 										from
 										select {
 											attribute
@@ -2794,6 +3479,7 @@ const DashboardUpdateMutation = `mutation(
 										where
 									}
 									goodEvents {
+										facets
 										from
 										select {
 											attribute
@@ -2803,6 +3489,7 @@ const DashboardUpdateMutation = `mutation(
 										where
 									}
 									validEvents {
+										facets
 										from
 										select {
 											attribute
@@ -2814,6 +3501,32 @@ const DashboardUpdateMutation = `mutation(
 								}
 								guid
 								id
+								metadata {
+									createdAt
+									createdBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+									updatedAt
+									updatedBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+								}
 								name
 								objectives {
 									description
@@ -2872,6 +3585,8 @@ const DashboardUpdateMutation = `mutation(
 						dashboardParentGuid
 						owner {
 							email
+							id
+							type
 							userId
 						}
 						permissions
@@ -2892,6 +3607,7 @@ const DashboardUpdateMutation = `mutation(
 										name
 									}
 									badEvents {
+										facets
 										from
 										select {
 											attribute
@@ -2901,6 +3617,7 @@ const DashboardUpdateMutation = `mutation(
 										where
 									}
 									goodEvents {
+										facets
 										from
 										select {
 											attribute
@@ -2910,6 +3627,7 @@ const DashboardUpdateMutation = `mutation(
 										where
 									}
 									validEvents {
+										facets
 										from
 										select {
 											attribute
@@ -2921,6 +3639,32 @@ const DashboardUpdateMutation = `mutation(
 								}
 								guid
 								id
+								metadata {
+									createdAt
+									createdBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+									updatedAt
+									updatedBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+								}
 								name
 								objectives {
 									description
@@ -2989,6 +3733,7 @@ const DashboardUpdateMutation = `mutation(
 										name
 									}
 									badEvents {
+										facets
 										from
 										select {
 											attribute
@@ -2998,6 +3743,7 @@ const DashboardUpdateMutation = `mutation(
 										where
 									}
 									goodEvents {
+										facets
 										from
 										select {
 											attribute
@@ -3007,6 +3753,7 @@ const DashboardUpdateMutation = `mutation(
 										where
 									}
 									validEvents {
+										facets
 										from
 										select {
 											attribute
@@ -3018,6 +3765,32 @@ const DashboardUpdateMutation = `mutation(
 								}
 								guid
 								id
+								metadata {
+									createdAt
+									createdBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+									updatedAt
+									updatedBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+								}
 								name
 								objectives {
 									description
@@ -3085,6 +3858,7 @@ const DashboardUpdateMutation = `mutation(
 										name
 									}
 									badEvents {
+										facets
 										from
 										select {
 											attribute
@@ -3094,6 +3868,7 @@ const DashboardUpdateMutation = `mutation(
 										where
 									}
 									goodEvents {
+										facets
 										from
 										select {
 											attribute
@@ -3103,6 +3878,7 @@ const DashboardUpdateMutation = `mutation(
 										where
 									}
 									validEvents {
+										facets
 										from
 										select {
 											attribute
@@ -3114,6 +3890,32 @@ const DashboardUpdateMutation = `mutation(
 								}
 								guid
 								id
+								metadata {
+									createdAt
+									createdBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+									updatedAt
+									updatedBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+								}
 								name
 								objectives {
 									description
@@ -3182,6 +3984,7 @@ const DashboardUpdateMutation = `mutation(
 										name
 									}
 									badEvents {
+										facets
 										from
 										select {
 											attribute
@@ -3191,6 +3994,7 @@ const DashboardUpdateMutation = `mutation(
 										where
 									}
 									goodEvents {
+										facets
 										from
 										select {
 											attribute
@@ -3200,6 +4004,7 @@ const DashboardUpdateMutation = `mutation(
 										where
 									}
 									validEvents {
+										facets
 										from
 										select {
 											attribute
@@ -3211,6 +4016,32 @@ const DashboardUpdateMutation = `mutation(
 								}
 								guid
 								id
+								metadata {
+									createdAt
+									createdBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+									updatedAt
+									updatedBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+								}
 								name
 								objectives {
 									description
@@ -3280,6 +4111,7 @@ const DashboardUpdateMutation = `mutation(
 										name
 									}
 									badEvents {
+										facets
 										from
 										select {
 											attribute
@@ -3289,6 +4121,7 @@ const DashboardUpdateMutation = `mutation(
 										where
 									}
 									goodEvents {
+										facets
 										from
 										select {
 											attribute
@@ -3298,6 +4131,7 @@ const DashboardUpdateMutation = `mutation(
 										where
 									}
 									validEvents {
+										facets
 										from
 										select {
 											attribute
@@ -3309,6 +4143,32 @@ const DashboardUpdateMutation = `mutation(
 								}
 								guid
 								id
+								metadata {
+									createdAt
+									createdBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+									updatedAt
+									updatedBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+								}
 								name
 								objectives {
 									description
@@ -3384,6 +4244,7 @@ const DashboardUpdateMutation = `mutation(
 										name
 									}
 									badEvents {
+										facets
 										from
 										select {
 											attribute
@@ -3393,6 +4254,7 @@ const DashboardUpdateMutation = `mutation(
 										where
 									}
 									goodEvents {
+										facets
 										from
 										select {
 											attribute
@@ -3402,6 +4264,7 @@ const DashboardUpdateMutation = `mutation(
 										where
 									}
 									validEvents {
+										facets
 										from
 										select {
 											attribute
@@ -3413,6 +4276,32 @@ const DashboardUpdateMutation = `mutation(
 								}
 								guid
 								id
+								metadata {
+									createdAt
+									createdBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+									updatedAt
+									updatedBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+								}
 								name
 								objectives {
 									description
@@ -3480,6 +4369,7 @@ const DashboardUpdateMutation = `mutation(
 										name
 									}
 									badEvents {
+										facets
 										from
 										select {
 											attribute
@@ -3489,6 +4379,7 @@ const DashboardUpdateMutation = `mutation(
 										where
 									}
 									goodEvents {
+										facets
 										from
 										select {
 											attribute
@@ -3498,6 +4389,7 @@ const DashboardUpdateMutation = `mutation(
 										where
 									}
 									validEvents {
+										facets
 										from
 										select {
 											attribute
@@ -3509,6 +4401,32 @@ const DashboardUpdateMutation = `mutation(
 								}
 								guid
 								id
+								metadata {
+									createdAt
+									createdBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+									updatedAt
+									updatedBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+								}
 								name
 								objectives {
 									description
@@ -3589,6 +4507,7 @@ const DashboardUpdateMutation = `mutation(
 										name
 									}
 									badEvents {
+										facets
 										from
 										select {
 											attribute
@@ -3598,6 +4517,7 @@ const DashboardUpdateMutation = `mutation(
 										where
 									}
 									goodEvents {
+										facets
 										from
 										select {
 											attribute
@@ -3607,6 +4527,7 @@ const DashboardUpdateMutation = `mutation(
 										where
 									}
 									validEvents {
+										facets
 										from
 										select {
 											attribute
@@ -3618,6 +4539,32 @@ const DashboardUpdateMutation = `mutation(
 								}
 								guid
 								id
+								metadata {
+									createdAt
+									createdBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+									updatedAt
+									updatedBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+								}
 								name
 								objectives {
 									description
@@ -3691,6 +4638,7 @@ const DashboardUpdateMutation = `mutation(
 										name
 									}
 									badEvents {
+										facets
 										from
 										select {
 											attribute
@@ -3700,6 +4648,7 @@ const DashboardUpdateMutation = `mutation(
 										where
 									}
 									goodEvents {
+										facets
 										from
 										select {
 											attribute
@@ -3709,6 +4658,7 @@ const DashboardUpdateMutation = `mutation(
 										where
 									}
 									validEvents {
+										facets
 										from
 										select {
 											attribute
@@ -3720,6 +4670,32 @@ const DashboardUpdateMutation = `mutation(
 								}
 								guid
 								id
+								metadata {
+									createdAt
+									createdBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+									updatedAt
+									updatedBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+								}
 								name
 								objectives {
 									description
@@ -3798,6 +4774,7 @@ const DashboardUpdateMutation = `mutation(
 										name
 									}
 									badEvents {
+										facets
 										from
 										select {
 											attribute
@@ -3807,6 +4784,7 @@ const DashboardUpdateMutation = `mutation(
 										where
 									}
 									goodEvents {
+										facets
 										from
 										select {
 											attribute
@@ -3816,6 +4794,7 @@ const DashboardUpdateMutation = `mutation(
 										where
 									}
 									validEvents {
+										facets
 										from
 										select {
 											attribute
@@ -3827,6 +4806,32 @@ const DashboardUpdateMutation = `mutation(
 								}
 								guid
 								id
+								metadata {
+									createdAt
+									createdBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+									updatedAt
+									updatedBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+								}
 								name
 								objectives {
 									description
@@ -3894,6 +4899,7 @@ const DashboardUpdateMutation = `mutation(
 										name
 									}
 									badEvents {
+										facets
 										from
 										select {
 											attribute
@@ -3903,6 +4909,7 @@ const DashboardUpdateMutation = `mutation(
 										where
 									}
 									goodEvents {
+										facets
 										from
 										select {
 											attribute
@@ -3912,6 +4919,7 @@ const DashboardUpdateMutation = `mutation(
 										where
 									}
 									validEvents {
+										facets
 										from
 										select {
 											attribute
@@ -3923,6 +4931,32 @@ const DashboardUpdateMutation = `mutation(
 								}
 								guid
 								id
+								metadata {
+									createdAt
+									createdBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+									updatedAt
+									updatedBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+								}
 								name
 								objectives {
 									description
@@ -3990,6 +5024,7 @@ const DashboardUpdateMutation = `mutation(
 										name
 									}
 									badEvents {
+										facets
 										from
 										select {
 											attribute
@@ -3999,6 +5034,7 @@ const DashboardUpdateMutation = `mutation(
 										where
 									}
 									goodEvents {
+										facets
 										from
 										select {
 											attribute
@@ -4008,6 +5044,7 @@ const DashboardUpdateMutation = `mutation(
 										where
 									}
 									validEvents {
+										facets
 										from
 										select {
 											attribute
@@ -4019,6 +5056,32 @@ const DashboardUpdateMutation = `mutation(
 								}
 								guid
 								id
+								metadata {
+									createdAt
+									createdBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+									updatedAt
+									updatedBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+								}
 								name
 								objectives {
 									description
@@ -4086,6 +5149,7 @@ const DashboardUpdateMutation = `mutation(
 										name
 									}
 									badEvents {
+										facets
 										from
 										select {
 											attribute
@@ -4095,6 +5159,7 @@ const DashboardUpdateMutation = `mutation(
 										where
 									}
 									goodEvents {
+										facets
 										from
 										select {
 											attribute
@@ -4104,6 +5169,7 @@ const DashboardUpdateMutation = `mutation(
 										where
 									}
 									validEvents {
+										facets
 										from
 										select {
 											attribute
@@ -4115,6 +5181,32 @@ const DashboardUpdateMutation = `mutation(
 								}
 								guid
 								id
+								metadata {
+									createdAt
+									createdBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+									updatedAt
+									updatedBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+								}
 								name
 								objectives {
 									description
@@ -4189,6 +5281,7 @@ const DashboardUpdateMutation = `mutation(
 										name
 									}
 									badEvents {
+										facets
 										from
 										select {
 											attribute
@@ -4198,6 +5291,7 @@ const DashboardUpdateMutation = `mutation(
 										where
 									}
 									goodEvents {
+										facets
 										from
 										select {
 											attribute
@@ -4207,6 +5301,7 @@ const DashboardUpdateMutation = `mutation(
 										where
 									}
 									validEvents {
+										facets
 										from
 										select {
 											attribute
@@ -4218,6 +5313,32 @@ const DashboardUpdateMutation = `mutation(
 								}
 								guid
 								id
+								metadata {
+									createdAt
+									createdBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+									updatedAt
+									updatedBy {
+										__typename
+										id
+										type
+										... on ServiceLevelSystemIdentityActor {
+											__typename
+										}
+										... on ServiceLevelUserActor {
+											__typename
+										}
+									}
+								}
 								name
 								objectives {
 									description
@@ -4271,7 +5392,6 @@ const DashboardUpdateMutation = `mutation(
 				}
 				rawConfiguration
 				title
-				description
 				visualization {
 					id
 				}
@@ -4300,9 +5420,9 @@ const DashboardUpdateMutation = `mutation(
 			}
 			options {
 				excluded
+				hiddenOnVariablesBar
 				ignoreTimeRange
 				showApplyAction
-				hiddenOnVariablesBar
 			}
 			replacementStrategy
 			title
