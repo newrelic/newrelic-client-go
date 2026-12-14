@@ -157,9 +157,7 @@ func TestIntegrationGetEntity_ApmEntity(t *testing.T) {
 
 	client := newIntegrationTestClient(t)
 
-	// GUID of 'Dummy App Pro Max', a replacement to 'Dummy App' (testhelpers.IntegrationTestApplicationEntityGUID)
-	// as Dummy App is no longer reporting
-	result, err := client.GetEntity("MzgwNjUyNnxBUE18QVBQTElDQVRJT058NTUzNDQ4MjAy")
+	result, err := client.GetEntity(testhelpers.IntegrationTestApplicationEntityGUIDNew)
 
 	if e, ok := err.(*http.GraphQLErrorResponse); ok {
 		if !e.IsDeprecated() {
@@ -176,9 +174,7 @@ func TestIntegrationGetEntity_ApmEntity(t *testing.T) {
 		EntityAlertSeverityTypes.CRITICAL,
 	}
 
-	// These are a bit fragile, if the above GUID ever changes...
-	// from ApmApplicationEntity / ApmApplicationEntityOutline
-	assert.Equal(t, 553448202, actual.ApplicationID)
+	assert.Equal(t, 495223488, actual.ApplicationID)
 	assert.Contains(t, acceptableAlertStatuses, actual.AlertSeverity)
 	assert.Equal(t, "python", actual.Language)
 	assert.NotNil(t, actual.RunningAgentVersions)
