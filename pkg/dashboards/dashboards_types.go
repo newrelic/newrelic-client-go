@@ -419,7 +419,7 @@ type DashboardWidgetChartStyles struct {
 }
 
 type DashboardWidgetChartStylesGradient struct {
-	Enabled bool `json:"enabled,omitempty"`
+	Enabled bool `json:"enabled"`
 }
 
 type DashboardWidgetChartStylesLineWidths struct {
