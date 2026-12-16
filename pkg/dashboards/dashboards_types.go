@@ -333,7 +333,8 @@ type RawConfigurationPlatformOptions struct {
 }
 
 type DashboardWidgetLegend struct {
-	Enabled *bool `json:"enabled,omitempty"`
+	Enabled  *bool  `json:"enabled,omitempty"`
+	Position string `json:"position,omitempty"`
 }
 
 type DashboardWidgetRefreshRate struct {
