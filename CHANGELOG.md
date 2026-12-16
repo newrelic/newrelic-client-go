@@ -1,3 +1,8 @@
+<a name="v2.102.4"></a>
+## [v2.102.4] - 2026-12-16
+### Bug Fixes
+- **dashboards:** add legend.position field to DashboardWidgetLegend ([#1516](https://github.com/newrelic/newrelic-client-go/issues/1516))
+
 <a name="v2.102.3"></a>
 ## [v2.102.3] - 2026-12-16
 ### Bug Fixes
@@ -2475,7 +2480,8 @@
 - extract paging implementation
 - rename packages for clarity, promote Config to the public package
 
-[Unreleased]: https://github.com/newrelic/newrelic-client-go/compare/v2.102.3...HEAD
+[Unreleased]: https://github.com/newrelic/newrelic-client-go/compare/v2.102.4...HEAD
+[v2.102.4]: https://github.com/newrelic/newrelic-client-go/compare/v2.102.3...v2.102.4
 [v2.102.3]: https://github.com/newrelic/newrelic-client-go/compare/v2.102.2...v2.102.3
 [v2.102.2]: https://github.com/newrelic/newrelic-client-go/compare/v2.102.1...v2.102.2
 [v2.102.1]: https://github.com/newrelic/newrelic-client-go/compare/v2.102.0...v2.102.1
