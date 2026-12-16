@@ -21,7 +21,7 @@ Every method has a `WithContext` variant.
 - **Two reads for one table.** The CSV a table is read back as carries no details, so `GetLookupTable` and `GetLookupTableCSV` are separate calls.
 - **Same table, not same bytes.** The service reads the CSV with its own parser and writes it back in its own formatting (line endings, quoting). The cell text is unchanged. Compare tables by their records, not their text.
 - **No endpoint in GOV.** `ErrNotAvailable` is returned in a region without an endpoint. `NEW_RELIC_NRQL_LOOKUP_BASE_URL` points the client at one.
-- **Retries.** A `429` is retried for every method. A `502`, `503` or `504` is retried for every method except create, because the table may already have been created.
+- **Retries.** A `429` is retried for every method. A `502`, `503`, `504` or a network error such as a connection reset is retried for every method except create, because the table may already have been created. A request whose context is done is not retried.
 
 ## Limits the service enforces
 

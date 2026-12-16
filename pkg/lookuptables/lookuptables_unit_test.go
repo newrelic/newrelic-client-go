@@ -352,6 +352,64 @@ func TestRetries(t *testing.T) {
 	})
 }
 
+func TestRetries_NetworkErrors(t *testing.T) {
+	t.Parallel()
+
+	// resetFirst drops the connection of the first request without answering, as a load balancer
+	// does when it recycles a connection.
+	resetFirst := func(calls *atomic.Int32) http.HandlerFunc {
+		return func(w http.ResponseWriter, r *http.Request) {
+			if calls.Add(1) == 1 {
+				conn, _, err := w.(http.Hijacker).Hijack()
+				require.NoError(t, err)
+				_ = conn.Close()
+				return
+			}
+			_, _ = io.WriteString(w, metadataJSON)
+		}
+	}
+
+	t.Run("a repeatable method is retried", func(t *testing.T) {
+		var calls atomic.Int32
+		c := newTestClient(t, resetFirst(&calls))
+		_, err := c.GetLookupTable(1, "t")
+		require.NoError(t, err)
+		assert.EqualValues(t, 2, calls.Load())
+
+		calls.Store(0)
+		_, err = c.UpdateLookupTable(1, "t", LookupTableInput{CSV: testCSV})
+		require.NoError(t, err)
+		assert.EqualValues(t, 2, calls.Load())
+	})
+	t.Run("create is not retried, because it may have been processed", func(t *testing.T) {
+		var calls atomic.Int32
+		c := newTestClient(t, resetFirst(&calls))
+		_, err := c.CreateLookupTable(1, "t", LookupTableInput{CSV: testCSV})
+		require.Error(t, err)
+		assert.EqualValues(t, 1, calls.Load())
+	})
+	t.Run("gives up after three attempts", func(t *testing.T) {
+		var calls atomic.Int32
+		c := newTestClient(t, func(w http.ResponseWriter, r *http.Request) {
+			calls.Add(1)
+			conn, _, _ := w.(http.Hijacker).Hijack()
+			_ = conn.Close()
+		})
+		_, err := c.GetLookupTable(1, "t")
+		require.Error(t, err)
+		assert.EqualValues(t, 3, calls.Load())
+	})
+	t.Run("a finished context is not retried", func(t *testing.T) {
+		var calls atomic.Int32
+		c := newTestClient(t, resetFirst(&calls))
+		ctx, cancel := context.WithCancel(context.Background())
+		cancel()
+		_, err := c.GetLookupTableWithContext(ctx, 1, "t")
+		require.ErrorIs(t, err, context.Canceled)
+		assert.EqualValues(t, 0, calls.Load())
+	})
+}
+
 func TestTablePath_EscapesTheName(t *testing.T) {
 	t.Parallel()
 

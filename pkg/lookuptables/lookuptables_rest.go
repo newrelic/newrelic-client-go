@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"io"
 	"mime/multipart"
+	"net"
 	"net/http"
 	"net/textproto"
 	"net/url"
@@ -230,21 +231,35 @@ func (a *LookupTables) do(ctx context.Context, method, target, accept string, bu
 			return nil
 		}
 		lastErr = err
-		var apiErr *APIError
-		if !errors.As(err, &apiErr) || attempt == maxAttempts || !shouldRetry(apiErr.StatusCode, idempotent) {
+		if attempt == maxAttempts || !a.shouldRetryError(ctx, err, idempotent) {
 			return err
 		}
 		delay := retryAfter
 		if delay <= 0 {
 			delay = time.Duration(attempt) * 500 * time.Millisecond
 		}
-		a.logger.Debug(fmt.Sprintf("retrying request (attempt %d)", attempt), "method", method, "url", target, "status_code", apiErr.StatusCode)
+		a.logger.Debug(fmt.Sprintf("retrying request (attempt %d)", attempt), "method", method, "url", target, "error", err.Error())
 		if err := a.sleep(ctx, delay); err != nil {
 			return err
 		}
 	}
 
 	return lastErr
+}
+
+// shouldRetryError reports whether a failed request is worth repeating: a response whose status
+// says so, or, for repeatable methods, a network error such as a connection reset. A request that
+// ended because its context did is never repeated.
+func (a *LookupTables) shouldRetryError(ctx context.Context, err error, idempotent bool) bool {
+	var apiErr *APIError
+	if errors.As(err, &apiErr) {
+		return shouldRetry(apiErr.StatusCode, idempotent)
+	}
+	if ctx.Err() != nil || !idempotent {
+		return false
+	}
+	var netErr net.Error
+	return errors.As(err, &netErr) || errors.Is(err, io.EOF) || errors.Is(err, io.ErrUnexpectedEOF)
 }
 
 // shouldRetry reports whether a response is worth repeating. A 429 was not processed, so it is
