@@ -13,6 +13,7 @@ import (
 	"github.com/newrelic/newrelic-client-go/v2/pkg/accounts"
 	"github.com/newrelic/newrelic-client-go/v2/pkg/agent"
 	"github.com/newrelic/newrelic-client-go/v2/pkg/agentapplications"
+	"github.com/newrelic/newrelic-client-go/v2/pkg/aimonitoring"
 	"github.com/newrelic/newrelic-client-go/v2/pkg/alerts"
 	"github.com/newrelic/newrelic-client-go/v2/pkg/apiaccess"
 	"github.com/newrelic/newrelic-client-go/v2/pkg/apm"
@@ -35,6 +36,7 @@ import (
 	"github.com/newrelic/newrelic-client-go/v2/pkg/logging"
 	"github.com/newrelic/newrelic-client-go/v2/pkg/logs"
 	"github.com/newrelic/newrelic-client-go/v2/pkg/lookuptables"
+	"github.com/newrelic/newrelic-client-go/v2/pkg/maintenancewindow"
 	"github.com/newrelic/newrelic-client-go/v2/pkg/nerdgraph"
 	"github.com/newrelic/newrelic-client-go/v2/pkg/nerdstorage"
 	"github.com/newrelic/newrelic-client-go/v2/pkg/notebooks"
@@ -60,6 +62,7 @@ type NewRelic struct {
 	Accounts                accounts.Accounts
 	Agent                   agent.Agent
 	AgentApplications       agentapplications.AgentApplications
+	AIMonitoring            aimonitoring.Aimonitoring
 	Alerts                  alerts.Alerts
 	APIAccess               apiaccess.APIAccess
 	APM                     apm.APM
@@ -79,6 +82,7 @@ type NewRelic struct {
 	Logs                    logs.Logs
 	LookupTables            lookuptables.LookupTables
 	Logconfigurations       logconfigurations.Logconfigurations
+	MaintenanceWindow       maintenancewindow.Maintenancewindow
 	NerdGraph               nerdgraph.NerdGraph
 	NerdStorage             nerdstorage.NerdStorage
 	Notebooks               notebooks.Notebooks
@@ -121,6 +125,7 @@ func New(opts ...ConfigOption) (*NewRelic, error) {
 		Accounts:                accounts.New(cfg),
 		Agent:                   agent.New(cfg),
 		AgentApplications:       agentapplications.New(cfg),
+		AIMonitoring:            aimonitoring.New(cfg),
 		Alerts:                  alerts.New(cfg),
 		APIAccess:               apiaccess.New(cfg),
 		APM:                     apm.New(cfg),
@@ -140,6 +145,7 @@ func New(opts ...ConfigOption) (*NewRelic, error) {
 		Logs:                    logs.New(cfg),
 		LookupTables:            lookuptables.New(cfg),
 		Logconfigurations:       logconfigurations.New(cfg),
+		MaintenanceWindow:       maintenancewindow.New(cfg),
 		NerdGraph:               nerdgraph.New(cfg),
 		NerdStorage:             nerdstorage.New(cfg),
 		Notebooks:               notebooks.New(cfg),

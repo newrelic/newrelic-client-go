@@ -7629,6 +7629,8 @@ type WorkloadCollection struct {
 	Name string `json:"name"`
 	// The URL of the workload.
 	Permalink string `json:"permalink"`
+	// A list of resources associated to the workload.
+	Resources []WorkloadResource `json:"resources"`
 	// Accounts that will be used to get entities from.
 	ScopeAccounts WorkloadScopeAccounts `json:"scopeAccounts"`
 	// Status of the workload.
@@ -7655,6 +7657,8 @@ type WorkloadCreateInput struct {
 	EntitySearchQueries []WorkloadEntitySearchQueryInput `json:"entitySearchQueries,omitempty"`
 	// The name of the workload.
 	Name string `json:"name"`
+	// A list of resources associated to the workload.
+	Resources []WorkloadResourceInput `json:"resources,omitempty"`
 	// Accounts that will be used to get entities from.
 	ScopeAccounts *WorkloadScopeAccountsInput `json:"scopeAccounts,omitempty"`
 	// The configuration that defines how the status of the workload is calculated.
@@ -7821,6 +7825,28 @@ type WorkloadRemainingEntitiesRuleRollupInput struct {
 	ThresholdType WorkloadRuleThresholdType `json:"thresholdType,omitempty"`
 	// Threshold value defined for the rule. This optional field is used in combination with thresholdType. If the threshold type is null, the threshold value will be ignored.
 	ThresholdValue int `json:"thresholdValue,omitempty"`
+}
+
+// WorkloadResource - Represents a resource that contains a link and some other metadata.
+type WorkloadResource struct {
+	// The unique identifier of the resource.
+	ID int `json:"id"`
+	// The link that the resource points to.
+	Link string `json:"link"`
+	// The text contains information about the resource.
+	Text string `json:"text,omitempty"`
+	// The type of a resource represents the kind of information it holds.
+	Type string `json:"type,omitempty"`
+}
+
+// WorkloadResourceInput - The input object used to represent a resource that contains a link and some other metadata.
+type WorkloadResourceInput struct {
+	// The link that the resource points to.
+	Link string `json:"link"`
+	// The text contains information about the resource.
+	Text string `json:"text,omitempty"`
+	// The type of a resource represents the kind of information it holds.
+	Type string `json:"type,omitempty"`
 }
 
 // WorkloadRollup - The rollup strategy.
@@ -7997,6 +8023,8 @@ type WorkloadUpdateInput struct {
 	EntitySearchQueries []WorkloadUpdateCollectionEntitySearchQueryInput `json:"entitySearchQueries,omitempty"`
 	// The name of the workload.
 	Name string `json:"name,omitempty"`
+	// A list of resources associated to the workload.
+	Resources []WorkloadUpdateResourceInput `json:"resources,omitempty"`
 	// Accounts that will be used to get entities from.
 	ScopeAccounts *WorkloadScopeAccountsInput `json:"scopeAccounts,omitempty"`
 	// The configuration that defines how the status of the workload is calculated.
@@ -8013,6 +8041,18 @@ type WorkloadUpdateRegularRuleInput struct {
 	ID int `json:"id,omitempty"`
 	// The input object used to represent a roll-up strategy.
 	Rollup *WorkloadRollupInput `json:"rollup,omitempty"`
+}
+
+// WorkloadUpdateResourceInput - The input object used to represent a resource that contains a link and some other metadata.
+type WorkloadUpdateResourceInput struct {
+	// The unique identifier of the resource to be updated. If not provided, a new resource is created.
+	ID int `json:"id,omitempty"`
+	// The link that the resource points to.
+	Link string `json:"link"`
+	// The text contains information about the resource.
+	Text string `json:"text,omitempty"`
+	// The type of a resource represents the kind of information it holds.
+	Type string `json:"type,omitempty"`
 }
 
 // WorkloadUpdateStaticStatusInput - The input object used to represent the configuration of a static status.

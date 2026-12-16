@@ -87,6 +87,12 @@ const WorkloadCreateMutation = `mutation(
 	id
 	name
 	permalink
+	resources {
+		id
+		link
+		text
+		type
+	}
 	scopeAccounts {
 		accountIds
 	}
@@ -248,6 +254,12 @@ const WorkloadDeleteMutation = `mutation(
 	id
 	name
 	permalink
+	resources {
+		id
+		link
+		text
+		type
+	}
 	scopeAccounts {
 		accountIds
 	}
@@ -421,6 +433,12 @@ const WorkloadDuplicateMutation = `mutation(
 	id
 	name
 	permalink
+	resources {
+		id
+		link
+		text
+		type
+	}
 	scopeAccounts {
 		accountIds
 	}
@@ -588,6 +606,12 @@ const WorkloadUpdateMutation = `mutation(
 	id
 	name
 	permalink
+	resources {
+		id
+		link
+		text
+		type
+	}
 	scopeAccounts {
 		accountIds
 	}
@@ -750,6 +774,12 @@ const getCollectionQuery = `query(
 	id
 	name
 	permalink
+	resources {
+		id
+		link
+		text
+		type
+	}
 	scopeAccounts {
 		accountIds
 	}

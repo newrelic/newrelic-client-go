@@ -42,6 +42,10 @@ func TestIntegrationDataPartitionRule(t *testing.T) {
 	require.NotEmpty(t, created)
 	require.Equal(t, 0, len(created.Errors))
 
+	t.Cleanup(func() {
+		client.LogConfigurationsDeleteDataPartitionRule(testAccountID, created.Rule.ID)
+	})
+
 	// Test: Delete
 	testDeleteInput := created.Rule.ID
 	deleted, err := client.LogConfigurationsDeleteDataPartitionRule(testAccountID, testDeleteInput)
@@ -51,7 +55,6 @@ func TestIntegrationDataPartitionRule(t *testing.T) {
 	// This is returning nil after successful delete
 	require.Empty(t, deleted)
 	require.Equal(t, 0, len(deleted.Errors))
-
 }
 
 // Create with invalid name
@@ -86,6 +89,13 @@ func TestIntegrationDataPartitionRule_ValidName(t *testing.T) {
 	require.NotNil(t, created)
 	require.NotEmpty(t, created)
 	require.Equal(t, 1, len(created.Errors))
+
+	// Rule creation failed validation — no ID to clean up
+	if created.Rule.ID != "" {
+		t.Cleanup(func() {
+			client.LogConfigurationsDeleteDataPartitionRule(testAccountID, created.Rule.ID)
+		})
+	}
 
 	// Test: Delete
 	testDeleteInput := created.Rule.ID
@@ -123,14 +133,27 @@ func TestIntegrationDataPartitionRule_DuplicateName(t *testing.T) {
 
 	client := newIntegrationTestClient(t)
 
-	// Test: Create
-	_, err = client.LogConfigurationsCreateDataPartitionRule(testAccountID, testCreateInput)
+	// Test: Create (first — succeeds)
+	first, _ := client.LogConfigurationsCreateDataPartitionRule(testAccountID, testCreateInput)
+	if first != nil && first.Rule.ID != "" {
+		t.Cleanup(func() {
+			client.LogConfigurationsDeleteDataPartitionRule(testAccountID, first.Rule.ID)
+		})
+	}
+
+	// Test: Create (duplicate — should fail)
 	created, err := client.LogConfigurationsCreateDataPartitionRule(testAccountID, testCreateInput)
 
 	require.NoError(t, err)
 	require.NotNil(t, created)
 	require.NotEmpty(t, created)
 	require.Equal(t, 1, len(created.Errors))
+
+	if created.Rule.ID != "" {
+		t.Cleanup(func() {
+			client.LogConfigurationsDeleteDataPartitionRule(testAccountID, created.Rule.ID)
+		})
+	}
 
 	// Test: Delete
 	testDeleteInput := created.Rule.ID
@@ -176,6 +199,12 @@ func TestIntegrationDataPartitionRule_attributeName(t *testing.T) {
 	require.NotEmpty(t, created)
 	require.Equal(t, 1, len(created.Errors))
 
+	if created.Rule.ID != "" {
+		t.Cleanup(func() {
+			client.LogConfigurationsDeleteDataPartitionRule(testAccountID, created.Rule.ID)
+		})
+	}
+
 	// Test: Delete
 	testDeleteInput := created.Rule.ID
 	deleted, err := client.LogConfigurationsDeleteDataPartitionRule(testAccountID, testDeleteInput)
@@ -218,6 +247,10 @@ func TestIntegrationDataPartitionRuleUpdate(t *testing.T) {
 	require.NotNil(t, created)
 	require.NotEmpty(t, created)
 	require.Equal(t, 0, len(created.Errors))
+
+	t.Cleanup(func() {
+		client.LogConfigurationsDeleteDataPartitionRule(testAccountID, created.Rule.ID)
+	})
 
 	//Test: Update
 	update, err := client.LogConfigurationsUpdateDataPartitionRule(testAccountID, LogConfigurationsUpdateDataPartitionRuleInput{

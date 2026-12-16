@@ -1,3 +1,54 @@
+<a name="v2.102.2"></a>
+## [v2.102.2] - 2026-12-15
+### Bug Fixes
+- **dashboards:** send gradient.enabled=false to API by removing omitempty ([#1539](https://github.com/newrelic/newrelic-client-go/issues/1539))
+
+<a name="v2.102.1"></a>
+## [v2.102.1] - 2026-12-14
+### Bug Fixes
+- **dashboards:** add widget description, linkedUrl, scale, hiddenColumns, chartTypes, lineWidths, pointTypes, colorPalette, groupColorMode, hiddenOnVariablesBar ([#1528](https://github.com/newrelic/newrelic-client-go/issues/1528))
+
+<a name="v2.102.0"></a>
+## [v2.102.0] - 2026-12-14
+### Features
+- **dashboards:** add DashboardWidgetFormula type and integration test for arithmetic operations
+
+<a name="v2.101.0"></a>
+## [v2.101.0] - 2026-12-11
+### Features
+- **workloads:** expose resources to go client ([#1531](https://github.com/newrelic/newrelic-client-go/issues/1531))
+
+<a name="v2.100.0"></a>
+## [v2.100.0] - 2026-12-09
+### Features
+- **alerts:** add condition templates and condition create requests (NR-644873) ([#1529](https://github.com/newrelic/newrelic-client-go/issues/1529))
+
+<a name="v2.99.0"></a>
+## [v2.99.0] - 2026-11-19
+### Features
+- **aimonitoring:** add pkg/aimonitoring for AI Monitoring datasets ([#1526](https://github.com/newrelic/newrelic-client-go/issues/1526))
+
+<a name="v2.98.0"></a>
+## [v2.98.0] - 2026-11-16
+### Features
+- **maintenancewindow:** add pkg/maintenancewindow for Maintenance Window support (NR-645254) ([#1520](https://github.com/newrelic/newrelic-client-go/issues/1520))
+
+<a name="v2.97.7"></a>
+## [v2.97.7] - 2026-11-05
+### Bug Fixes
+- **cloud:** add GcpGeminiEnterprise to GCP DM-only integrations ([#1506](https://github.com/newrelic/newrelic-client-go/issues/1506))
+
+<a name="v2.97.6"></a>
+## [v2.97.6] - 2026-11-03
+### Bug Fixes
+- **apiaccess:** support enabled and owningTeamIds on API access keys (NR-635881) ([#1512](https://github.com/newrelic/newrelic-client-go/issues/1512))
+
+<a name="v2.97.5"></a>
+## [v2.97.5] - 2026-10-30
+### Bug Fixes
+- **alerts:** correct NerdGraph variable name in policy search query
+- **apiaccess:** paginate SearchAPIAccessKeys and expose name scope filter ([#1509](https://github.com/newrelic/newrelic-client-go/issues/1509))
+
 <a name="v2.97.4"></a>
 ## [v2.97.4] - 2026-10-30
 ### Bug Fixes
@@ -2419,7 +2470,17 @@
 - extract paging implementation
 - rename packages for clarity, promote Config to the public package
 
-[Unreleased]: https://github.com/newrelic/newrelic-client-go/compare/v2.97.4...HEAD
+[Unreleased]: https://github.com/newrelic/newrelic-client-go/compare/v2.102.2...HEAD
+[v2.102.2]: https://github.com/newrelic/newrelic-client-go/compare/v2.102.1...v2.102.2
+[v2.102.1]: https://github.com/newrelic/newrelic-client-go/compare/v2.102.0...v2.102.1
+[v2.102.0]: https://github.com/newrelic/newrelic-client-go/compare/v2.101.0...v2.102.0
+[v2.101.0]: https://github.com/newrelic/newrelic-client-go/compare/v2.100.0...v2.101.0
+[v2.100.0]: https://github.com/newrelic/newrelic-client-go/compare/v2.99.0...v2.100.0
+[v2.99.0]: https://github.com/newrelic/newrelic-client-go/compare/v2.98.0...v2.99.0
+[v2.98.0]: https://github.com/newrelic/newrelic-client-go/compare/v2.97.7...v2.98.0
+[v2.97.7]: https://github.com/newrelic/newrelic-client-go/compare/v2.97.6...v2.97.7
+[v2.97.6]: https://github.com/newrelic/newrelic-client-go/compare/v2.97.5...v2.97.6
+[v2.97.5]: https://github.com/newrelic/newrelic-client-go/compare/v2.97.4...v2.97.5
 [v2.97.4]: https://github.com/newrelic/newrelic-client-go/compare/v2.97.3...v2.97.4
 [v2.97.3]: https://github.com/newrelic/newrelic-client-go/compare/v2.97.2...v2.97.3
 [v2.97.2]: https://github.com/newrelic/newrelic-client-go/compare/v2.97.1...v2.97.2

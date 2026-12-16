@@ -13,15 +13,15 @@ var (
 
 // Our integration test Dummy App
 const IntegrationTestApplicationEntityGUID = "MzgwNjUyNnxBUE18QVBQTElDQVRJT058NTczNDgyNjM4"
-const IntegrationTestApplicationEntityGUIDNew = "MzgwNjUyNnxBUE18QVBQTElDQVRJT058NTUzNDQ4MjAy"
+const IntegrationTestApplicationEntityGUIDNew = "MzgwNjUyNnxBUE18QVBQTElDQVRJT058NDk1MjIzNDg4"
 
 // GUIDs for the entity relationship
 // Upon expiration of these GUIDs, please replace them with GUIDs of Mobile Applications
-const EntityRelationshipTestSourceEntityGUID = "MzgwNjUyNnxNT0JJTEV8QVBQTElDQVRJT058NjAxNjcwMzA0"
-const EntityRelationshipTestTargetEntityGUID = "MzgwNjUyNnxNT0JJTEV8QVBQTElDQVRJT058NjAxNjcwMzA1"
+const EntityRelationshipTestSourceEntityGUID = "Mzk1NzUyNHxNT0JJTEV8QVBQTElDQVRJT058NjAxNjk5NDk3"
+const EntityRelationshipTestTargetEntityGUID = "Mzk1NzUyNHxNT0JJTEV8QVBQTElDQVRJT058NjAxNjk5NDk4"
 
 // name of the APM Application with the GUID IntegrationTestApplicationEntityGUIDNew
-const IntegrationTestApplicationEntityNameNew = "Dummy App Pro Max"
+const IntegrationTestApplicationEntityNameNew = "Dummy App - Vande Bharat 2026"
 
 // Our integration test account ID (v2 account)
 const IntegrationTestAccountID = 3806526

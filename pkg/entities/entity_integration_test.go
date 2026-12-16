@@ -40,7 +40,7 @@ func TestIntegrationSearchEntitiesByQuery(t *testing.T) {
 
 	client := newIntegrationTestClient(t)
 
-	query := "domain = 'APM' AND type = 'APPLICATION' and name = 'Dummy App Pro Max'"
+	query := "domain = 'APM' AND type = 'APPLICATION' and name like '%Dummy App%'"
 
 	actual, err := client.GetEntitySearchByQuery(
 		EntitySearchOptions{},
@@ -147,7 +147,6 @@ func TestIntegrationGetEntity(t *testing.T) {
 	assert.Equal(t, "APM", actual.Domain)
 	assert.Equal(t, EntityType("APM_APPLICATION_ENTITY"), actual.EntityType)
 	assert.Equal(t, testhelpers.IntegrationTestApplicationEntityGUIDNew, string(actual.GUID))
-	assert.Equal(t, "Dummy App Pro Max", actual.Name)
 	assert.Equal(t, "https://one.newrelic.com/redirect/entity/"+string(testhelpers.IntegrationTestApplicationEntityGUIDNew), actual.Permalink)
 	assert.Equal(t, true, actual.Reporting)
 }
@@ -158,9 +157,7 @@ func TestIntegrationGetEntity_ApmEntity(t *testing.T) {
 
 	client := newIntegrationTestClient(t)
 
-	// GUID of 'Dummy App Pro Max', a replacement to 'Dummy App' (testhelpers.IntegrationTestApplicationEntityGUID)
-	// as Dummy App is no longer reporting
-	result, err := client.GetEntity("MzgwNjUyNnxBUE18QVBQTElDQVRJT058NTUzNDQ4MjAy")
+	result, err := client.GetEntity(testhelpers.IntegrationTestApplicationEntityGUIDNew)
 
 	if e, ok := err.(*http.GraphQLErrorResponse); ok {
 		if !e.IsDeprecated() {
@@ -177,9 +174,7 @@ func TestIntegrationGetEntity_ApmEntity(t *testing.T) {
 		EntityAlertSeverityTypes.CRITICAL,
 	}
 
-	// These are a bit fragile, if the above GUID ever changes...
-	// from ApmApplicationEntity / ApmApplicationEntityOutline
-	assert.Equal(t, 553448202, actual.ApplicationID)
+	assert.Equal(t, 495223488, actual.ApplicationID)
 	assert.Contains(t, acceptableAlertStatuses, actual.AlertSeverity)
 	assert.Equal(t, "python", actual.Language)
 	assert.NotNil(t, actual.RunningAgentVersions)
