@@ -40,6 +40,7 @@ func NewTestConfig(t *testing.T, testServer *httptest.Server) config.Config {
 		cfg.Region().SetLogsBaseURL(testServer.URL)
 		cfg.Region().SetMetricsBaseURL(testServer.URL)
 		cfg.Region().SetBlobServiceBaseURL(testServer.URL)
+		cfg.Region().SetNRQLLookupBaseURL(testServer.URL)
 	}
 
 	return cfg

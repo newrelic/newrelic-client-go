@@ -39,6 +39,7 @@ var Regions = map[Name]*Region{
 		syntheticsBaseURL:     "https://synthetics.newrelic.com/synthetics/api",
 		metricsBaseURL:        "https://metric-api.newrelic.com/metric/v1",
 		blobServiceBaseURL:    "https://blob-api.service.newrelic.com/v1/e",
+		nrqlLookupBaseURL:     "https://nrql-lookup.service.newrelic.com/v1",
 	},
 	EU: {
 		name:                  "EU",
@@ -51,6 +52,7 @@ var Regions = map[Name]*Region{
 		syntheticsBaseURL:     "https://synthetics.eu.newrelic.com/synthetics/api",
 		metricsBaseURL:        "https://metric-api.eu.newrelic.com/metric/v1",
 		blobServiceBaseURL:    "https://blob-api.service.eu.newrelic.com/v1/e",
+		nrqlLookupBaseURL:     "https://nrql-lookup.service.eu.newrelic.com/v1",
 	},
 	JP: {
 		name:                  "JP",
@@ -63,6 +65,7 @@ var Regions = map[Name]*Region{
 		syntheticsBaseURL:     "https://synthetics.jp.newrelic.com/synthetics/api",
 		metricsBaseURL:        "https://metric-api.jp.nr-data.net/metric/v1",
 		blobServiceBaseURL:    "https://blob-api.service.jp.newrelic.com/v1/e",
+		nrqlLookupBaseURL:     "https://nrql-lookup.service.jp.newrelic.com/v1",
 	},
 	// GOV uses gov-prefixed ingest endpoints (FedRAMP compliant).
 	// NerdGraph and REST share gov-api.newrelic.com; synthetics/insightsKeys/blob
@@ -78,6 +81,8 @@ var Regions = map[Name]*Region{
 		syntheticsBaseURL:     "https://synthetics.newrelic.com/synthetics/api",
 		metricsBaseURL:        "https://gov-metric-api.newrelic.com/metric/v1",
 		blobServiceBaseURL:    "https://blob-api.service.newrelic.com/v1/e",
+		// the lookup tables service has no GOV endpoint; NRQLLookupURL is empty for this region.
+		nrqlLookupBaseURL: "",
 	},
 	Staging: {
 		name:                  "Staging",
@@ -90,6 +95,7 @@ var Regions = map[Name]*Region{
 		syntheticsBaseURL:     "https://staging-synthetics.newrelic.com/synthetics/api",
 		metricsBaseURL:        "https://staging-metric-api.newrelic.com/metric/v1",
 		blobServiceBaseURL:    "https://blob-api.staging-service.newrelic.com/v1/e",
+		nrqlLookupBaseURL:     "https://nrql-lookup.staging-service.newrelic.com/v1",
 	},
 	Local: {
 		name:                  "Local",
@@ -103,6 +109,7 @@ var Regions = map[Name]*Region{
 		metricsBaseURL:        "http://localhost:3000/metric/v1",
 		// the following is just a placeholder, is not actually intended to work
 		blobServiceBaseURL: "https:/localhost:3000/blob/v1/e",
+		nrqlLookupBaseURL:  "http://localhost:3000/nrql-lookup/v1",
 	},
 }
 
@@ -155,6 +162,9 @@ func Get(r Name) (*Region, error) {
 		}
 		if val := os.Getenv("NEW_RELIC_METRICS_BASE_URL"); val != "" {
 			ret.metricsBaseURL = val
+		}
+		if val := os.Getenv("NEW_RELIC_NRQL_LOOKUP_BASE_URL"); val != "" {
+			ret.nrqlLookupBaseURL = val
 		}
 		return &ret, nil
 	}

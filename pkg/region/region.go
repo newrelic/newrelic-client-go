@@ -28,6 +28,7 @@ type Region struct {
 	insightsKeysBaseURL   string
 	metricsBaseURL        string
 	blobServiceBaseURL    string
+	nrqlLookupBaseURL     string
 }
 
 // String returns a human readable value for the specified Region Name
@@ -93,6 +94,38 @@ func (r *Region) BlobServiceURL(path ...string) string {
 	if err != nil {
 		log.Errorf("unable to make URL with error: %s", err)
 		return r.blobServiceBaseURL
+	}
+
+	return url
+}
+
+//
+// NRQL Lookup Tables
+//
+
+// SetNRQLLookupBaseURL Allows overriding the NRQL Lookup Tables Base URL
+func (r *Region) SetNRQLLookupBaseURL(url string) {
+	if r != nil && url != "" {
+		r.nrqlLookupBaseURL = url
+	}
+}
+
+// NRQLLookupURL returns the Full URL for NRQL Lookup Tables API Calls, with any additional path elements appended.
+// It returns an empty string for a region where the service has no endpoint.
+func (r *Region) NRQLLookupURL(path ...string) string {
+	if r == nil {
+		log.Errorf("call to nil region.NRQLLookupURL")
+		return ""
+	}
+
+	if r.nrqlLookupBaseURL == "" {
+		return ""
+	}
+
+	url, err := concatURLPaths(r.nrqlLookupBaseURL, path)
+	if err != nil {
+		log.Errorf("unable to make URL with error: %s", err)
+		return r.nrqlLookupBaseURL
 	}
 
 	return url

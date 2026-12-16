@@ -185,6 +185,41 @@ func TestRESTURLs(t *testing.T) {
 	}
 }
 
+func TestNRQLLookupURLs(t *testing.T) {
+	t.Parallel()
+
+	pairs := map[Name]string{
+		US:      "https://nrql-lookup.service.newrelic.com/v1",
+		EU:      "https://nrql-lookup.service.eu.newrelic.com/v1",
+		JP:      "https://nrql-lookup.service.jp.newrelic.com/v1",
+		Staging: "https://nrql-lookup.staging-service.newrelic.com/v1",
+		Local:   "http://localhost:3000/nrql-lookup/v1",
+		// the service has no GOV endpoint
+		GOV: "",
+	}
+
+	for k, v := range pairs {
+		assert.Equal(t, v, Regions[k].NRQLLookupURL())
+	}
+
+	assert.Equal(t, "https://nrql-lookup.service.newrelic.com/v1/accounts/1/my_table", Regions[US].NRQLLookupURL("accounts", "1", "my_table"))
+	assert.Equal(t, "", Regions[GOV].NRQLLookupURL("accounts", "1"))
+}
+
+func TestNRQLLookupURLOverrides(t *testing.T) {
+	t.Setenv("NEW_RELIC_NRQL_LOOKUP_BASE_URL", "http://127.0.0.1:9/lookup/v1")
+
+	reg, err := Get(GOV)
+	assert.NoError(t, err)
+	assert.Equal(t, "http://127.0.0.1:9/lookup/v1", reg.NRQLLookupURL())
+
+	reg.SetNRQLLookupBaseURL("http://127.0.0.1:10")
+	assert.Equal(t, "http://127.0.0.1:10", reg.NRQLLookupURL())
+
+	// The region table is not changed by an override on a copy.
+	assert.Equal(t, "", Regions[GOV].NRQLLookupURL())
+}
+
 func TestConcatURLPaths(t *testing.T) {
 	t.Parallel()
 
