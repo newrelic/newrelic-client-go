@@ -34,6 +34,7 @@ import (
 	"github.com/newrelic/newrelic-client-go/v2/pkg/logconfigurations"
 	"github.com/newrelic/newrelic-client-go/v2/pkg/logging"
 	"github.com/newrelic/newrelic-client-go/v2/pkg/logs"
+	"github.com/newrelic/newrelic-client-go/v2/pkg/lookuptables"
 	"github.com/newrelic/newrelic-client-go/v2/pkg/nerdgraph"
 	"github.com/newrelic/newrelic-client-go/v2/pkg/nerdstorage"
 	"github.com/newrelic/newrelic-client-go/v2/pkg/notebooks"
@@ -76,6 +77,7 @@ type NewRelic struct {
 	FleetControl            fleetcontrol.Fleetcontrol
 	InstallEvents           installevents.Installevents
 	Logs                    logs.Logs
+	LookupTables            lookuptables.LookupTables
 	Logconfigurations       logconfigurations.Logconfigurations
 	NerdGraph               nerdgraph.NerdGraph
 	NerdStorage             nerdstorage.NerdStorage
@@ -136,6 +138,7 @@ func New(opts ...ConfigOption) (*NewRelic, error) {
 		FleetControl:            fleetcontrol.New(cfg),
 		InstallEvents:           installevents.New(cfg),
 		Logs:                    logs.New(cfg),
+		LookupTables:            lookuptables.New(cfg),
 		Logconfigurations:       logconfigurations.New(cfg),
 		NerdGraph:               nerdgraph.New(cfg),
 		NerdStorage:             nerdstorage.New(cfg),
