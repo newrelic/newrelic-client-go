@@ -1,3 +1,8 @@
+<a name="v2.102.3"></a>
+## [v2.102.3] - 2026-12-16
+### Bug Fixes
+- **dashboards:** change lineWidth fields from int to float64 ([#1541](https://github.com/newrelic/newrelic-client-go/issues/1541))
+
 <a name="v2.102.2"></a>
 ## [v2.102.2] - 2026-12-15
 ### Bug Fixes
@@ -2470,7 +2475,8 @@
 - extract paging implementation
 - rename packages for clarity, promote Config to the public package
 
-[Unreleased]: https://github.com/newrelic/newrelic-client-go/compare/v2.102.2...HEAD
+[Unreleased]: https://github.com/newrelic/newrelic-client-go/compare/v2.102.3...HEAD
+[v2.102.3]: https://github.com/newrelic/newrelic-client-go/compare/v2.102.2...v2.102.3
 [v2.102.2]: https://github.com/newrelic/newrelic-client-go/compare/v2.102.1...v2.102.2
 [v2.102.1]: https://github.com/newrelic/newrelic-client-go/compare/v2.102.0...v2.102.1
 [v2.102.0]: https://github.com/newrelic/newrelic-client-go/compare/v2.101.0...v2.102.0
