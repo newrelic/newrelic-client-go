@@ -4964,10 +4964,10 @@ func (x *EntityManagementFleetEntity) ImplementsEntityManagementEntity() {}
 
 // EntityManagementFleetTraits - Fixed properties of a fleet, set when the fleet is created
 type EntityManagementFleetTraits struct {
-	// How Agent Control manages agents. No value for fleets created before traits existed, which means FULL_MANAGEMENT.
+	// How Agent Control manages agents. No value if the fleet was created without a mode.
 	AgentControlMode EntityManagementFleetAgentControlMode `json:"agentControlMode,omitempty"`
 	// The products the fleet is used by or with
-	Products []EntityManagementFleetProduct `json:"products,omitempty"`
+	Products []EntityManagementFleetProduct `json:"products"`
 }
 
 // EntityManagementGitRepositoryEntity - An entity representing a Repository of a organization
@@ -6455,7 +6455,7 @@ type FleetControlFleetTraitsCreateInput struct {
 	// How Agent Control manages agents. CONFIG_AGENTS_ONLY needs managedEntityType KUBERNETESCLUSTER. Defaults to FULL_MANAGEMENT.
 	AgentControlMode FleetControlFleetAgentControlMode `json:"agentControlMode,omitempty"`
 	// The products the fleet is used by or with. Leave it out for a fleet with no specific product.
-	Products []FleetControlFleetProduct `json:"products,omitempty"`
+	Products []FleetControlFleetProduct `json:"products"`
 }
 
 // FleetControlMetadata - Metadata of an entity

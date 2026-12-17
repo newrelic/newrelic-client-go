@@ -81,7 +81,7 @@ func TestUnitFleetControlCreateFleet_OmitsTraitsWhenNil(t *testing.T) {
 	assert.NotContains(t, fleetEntity, "traits")
 }
 
-func TestUnitFleetControlCreateFleet_OmitsEmptyTraitFields(t *testing.T) {
+func TestUnitFleetControlCreateFleet_ModeOnlySendsNullProducts(t *testing.T) {
 	t.Parallel()
 
 	client, lastRequestBody := newMockResponseCapturingRequest(t, mutationResponse("fleetControlCreateFleet"), http.StatusOK)
@@ -99,7 +99,7 @@ func TestUnitFleetControlCreateFleet_OmitsEmptyTraitFields(t *testing.T) {
 	require.NoError(t, json.Unmarshal(*lastRequestBody, &reqBody))
 
 	fleetEntity := reqBody.Variables["fleetEntity"].(map[string]interface{})
-	assert.Equal(t, map[string]interface{}{"agentControlMode": "FULL_MANAGEMENT"}, fleetEntity["traits"])
+	assert.Equal(t, map[string]interface{}{"agentControlMode": "FULL_MANAGEMENT", "products": nil}, fleetEntity["traits"])
 }
 
 func TestUnitFleetControlUpdateFleet_ReturnsTraits(t *testing.T) {
