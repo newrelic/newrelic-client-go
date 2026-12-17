@@ -240,6 +240,394 @@ const AimDatasetUpsertRecordsMutation = `mutation(
 	versionId
 } }`
 
+// Retrieves an entity.
+func (a *Aimonitoring) GetEntity(
+	iD string,
+) (*EntityManagementEntityInterface, error) {
+	return a.GetEntityWithContext(context.Background(),
+		iD,
+	)
+}
+
+// Retrieves an entity.
+func (a *Aimonitoring) GetEntityWithContext(
+	ctx context.Context,
+	iD string,
+) (*EntityManagementEntityInterface, error) {
+
+	resp := entityResponse{}
+	vars := map[string]interface{}{
+		"id": iD,
+	}
+
+	if err := a.client.NerdGraphQueryWithContext(ctx, getEntityQuery, vars, &resp); err != nil {
+		return nil, err
+	}
+
+	return &resp.Actor.EntityManagement.Entity, nil
+}
+
+const getEntityQuery = `query(
+	$id: ID!,
+) { actor { entityManagement { entity(
+	id: $id,
+) {
+	id
+	metadata {
+		createdAt
+		createdBy {
+			__typename
+			id
+			type
+			... on EntityManagementSystemActor {
+				__typename
+			}
+			... on EntityManagementUserActor {
+				__typename
+			}
+		}
+		updatedAt
+		updatedBy {
+			__typename
+			id
+			type
+			... on EntityManagementSystemActor {
+				__typename
+			}
+			... on EntityManagementUserActor {
+				__typename
+			}
+		}
+		version
+	}
+	name
+	scope {
+		id
+		type
+	}
+	tags {
+		key
+		values
+	}
+	type
+	... on EntityManagementAiEvaluationConfigEntity {
+		__typename
+		description
+		enabled
+		managedEvaluationsEntity {
+			description
+			evaluations {
+				additionalParameters {
+					key
+					value
+				}
+				enabled
+				evaluationType
+				threshold
+			}
+			id
+			metadata {
+				createdAt
+				createdBy {
+					__typename
+					id
+					type
+					... on EntityManagementSystemActor {
+						__typename
+					}
+					... on EntityManagementUserActor {
+						__typename
+					}
+				}
+				updatedAt
+				updatedBy {
+					__typename
+					id
+					type
+					... on EntityManagementSystemActor {
+						__typename
+					}
+					... on EntityManagementUserActor {
+						__typename
+					}
+				}
+				version
+			}
+			name
+			scope {
+				id
+				type
+			}
+			tags {
+				key
+				values
+			}
+			type
+		}
+		metadata {
+			createdAt
+			createdBy {
+				__typename
+				id
+				type
+				... on EntityManagementSystemActor {
+					__typename
+				}
+				... on EntityManagementUserActor {
+					__typename
+				}
+			}
+			updatedAt
+			updatedBy {
+				__typename
+				id
+				type
+				... on EntityManagementSystemActor {
+					__typename
+				}
+				... on EntityManagementUserActor {
+					__typename
+				}
+			}
+			version
+		}
+		samplingRate
+		scope {
+			id
+			type
+		}
+		tags {
+			key
+			values
+		}
+	}
+	... on EntityManagementAiProviderConfigEntity {
+		__typename
+		additionalParams {
+			key
+			value
+		}
+		description
+		enabled
+		metadata {
+			createdAt
+			createdBy {
+				__typename
+				id
+				type
+				... on EntityManagementSystemActor {
+					__typename
+				}
+				... on EntityManagementUserActor {
+					__typename
+				}
+			}
+			updatedAt
+			updatedBy {
+				__typename
+				id
+				type
+				... on EntityManagementSystemActor {
+					__typename
+				}
+				... on EntityManagementUserActor {
+					__typename
+				}
+			}
+			version
+		}
+		scope {
+			id
+			type
+		}
+		tags {
+			key
+			values
+		}
+	}
+	... on EntityManagementAimDatasetEntity {
+		__typename
+		description
+		latestVersion
+		latestVersionId
+		metadata {
+			createdAt
+			createdBy {
+				__typename
+				id
+				type
+				... on EntityManagementSystemActor {
+					__typename
+				}
+				... on EntityManagementUserActor {
+					__typename
+				}
+			}
+			updatedAt
+			updatedBy {
+				__typename
+				id
+				type
+				... on EntityManagementSystemActor {
+					__typename
+				}
+				... on EntityManagementUserActor {
+					__typename
+				}
+			}
+			version
+		}
+		mode
+		scope {
+			id
+			type
+		}
+		tags {
+			key
+			values
+		}
+		variables
+		versionCount
+	}
+	... on EntityManagementAimDatasetVersionEntity {
+		__typename
+		aimDataset
+		blob {
+			blobSignature {
+				securityFindings
+				signature {
+					checksum
+					checksumAlgorithm
+					keyId
+					signature
+					signatureSpecification
+					signingAlgorithm
+					signingDomain
+				}
+				signatureError
+				signatureErrors
+				signatures {
+					checksum
+					checksumAlgorithm
+					keyId
+					signature
+					signatureSpecification
+					signingAlgorithm
+					signingDomain
+				}
+				validationError
+			}
+			blobSignatures {
+				securityFindings
+				signature {
+					checksum
+					checksumAlgorithm
+					keyId
+					signature
+					signatureSpecification
+					signingAlgorithm
+					signingDomain
+				}
+				signatureError
+				signatureErrors
+				signatures {
+					checksum
+					checksumAlgorithm
+					keyId
+					signature
+					signatureSpecification
+					signingAlgorithm
+					signingDomain
+				}
+				validationError
+			}
+			checksum
+			checksumAlgorithm
+			contentType
+			id
+		}
+		message
+		metadata {
+			createdAt
+			createdBy {
+				__typename
+				id
+				type
+				... on EntityManagementSystemActor {
+					__typename
+				}
+				... on EntityManagementUserActor {
+					__typename
+				}
+			}
+			updatedAt
+			updatedBy {
+				__typename
+				id
+				type
+				... on EntityManagementSystemActor {
+					__typename
+				}
+				... on EntityManagementUserActor {
+					__typename
+				}
+			}
+			version
+		}
+		recordCount
+		scope {
+			id
+			type
+		}
+		tags {
+			key
+			values
+		}
+		variables
+		version
+	}
+	... on EntityManagementCustomEvaluationEntity {
+		__typename
+		description
+		enabled
+		metadata {
+			createdAt
+			createdBy {
+				__typename
+				id
+				type
+				... on EntityManagementSystemActor {
+					__typename
+				}
+				... on EntityManagementUserActor {
+					__typename
+				}
+			}
+			updatedAt
+			updatedBy {
+				__typename
+				id
+				type
+				... on EntityManagementSystemActor {
+					__typename
+				}
+				... on EntityManagementUserActor {
+					__typename
+				}
+			}
+			version
+		}
+		scope {
+			id
+			type
+		}
+		tags {
+			key
+			values
+		}
+	}
+} } } }`
+
 // Retrieves a set of entities that match the given query predicate.
 func (a *Aimonitoring) GetEntitySearch(
 	cursor *string,
@@ -318,6 +706,71 @@ const getEntitySearchQuery = `query(
 			values
 		}
 		type
+		... on EntityManagementAiEvaluationConfigEntity {
+			__typename
+			description
+			enabled
+			managedEvaluationsEntity {
+				description
+				evaluations {
+					enabled
+					evaluationType
+					threshold
+				}
+				id
+				metadata {
+					createdAt
+					updatedAt
+					version
+				}
+				name
+				scope {
+					id
+					type
+				}
+				tags {
+					key
+					values
+				}
+				type
+			}
+			metadata {
+				createdAt
+				createdBy {
+					__typename
+					id
+					type
+					... on EntityManagementSystemActor {
+						__typename
+					}
+					... on EntityManagementUserActor {
+						__typename
+					}
+				}
+				updatedAt
+				updatedBy {
+					__typename
+					id
+					type
+					... on EntityManagementSystemActor {
+						__typename
+					}
+					... on EntityManagementUserActor {
+						__typename
+					}
+				}
+				version
+			}
+			samplingRate
+			scope {
+				id
+				type
+			}
+			tags {
+				key
+				values
+			}
+		}
 		... on EntityManagementAiProviderConfigEntity {
 			__typename
 			additionalParams {
@@ -466,6 +919,46 @@ const getEntitySearchQuery = `query(
 			}
 			variables
 			version
+		}
+		... on EntityManagementCustomEvaluationEntity {
+			__typename
+			description
+			enabled
+			metadata {
+				createdAt
+				createdBy {
+					__typename
+					id
+					type
+					... on EntityManagementSystemActor {
+						__typename
+					}
+					... on EntityManagementUserActor {
+						__typename
+					}
+				}
+				updatedAt
+				updatedBy {
+					__typename
+					id
+					type
+					... on EntityManagementSystemActor {
+						__typename
+					}
+					... on EntityManagementUserActor {
+						__typename
+					}
+				}
+				version
+			}
+			scope {
+				id
+				type
+			}
+			tags {
+				key
+				values
+			}
 		}
 	}
 	nextCursor
