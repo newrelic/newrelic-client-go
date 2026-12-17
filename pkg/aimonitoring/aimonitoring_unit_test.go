@@ -8,6 +8,7 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"regexp"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -600,4 +601,184 @@ func TestUnitAimonitoring_ReturnsNerdGraphError(t *testing.T) {
 			assert.Nil(t, result)
 		})
 	}
+}
+
+// Fields a customer API key cannot read: the generated queries must not ask for them, or NerdGraph rejects
+// the whole query. They are listed under exclude_fields of both the entity and entitySearch endpoints.
+var unreadableEntityFields = []string{
+	// provider configs
+	"providerType", "url", "apiKey", "apiKeyMasked", "allowlistedModels",
+	// custom evaluations
+	"prompt", "rubrics", "evaluationScope", "modelConfig", "providerConfig", "criteriaConfig", "scorePolarity", "lastCompletedStep",
+}
+
+func assertQueryAsksForNoUnreadableFields(t *testing.T, query string) {
+	t.Helper()
+
+	for _, field := range unreadableEntityFields {
+		assert.False(t, regexp.MustCompile(`\b`+field+`\b`).MatchString(query), "the query must not ask for %q", field)
+	}
+}
+
+const (
+	testEvaluationConfigID = "MTE4NTkwOTh8TkdFUHxBSV9FVkFMVUFUSU9OX0NPTkZJR3wwMWEyNzdlOC0wMDAxLTdmNDktYmMxOC0wOGUzNGI3YTU5ODM"
+	testCustomEvalID       = "MTE4NTkwOTh8TkdFUHxDVVNUT01fRVZBTFVBVElPTnwwMWExODZmYy0wMDAyLTdmNDktYmMxOC0wOGUzNGI3YTU5ODM"
+)
+
+var (
+	testEvaluationConfigEntityResponseJSON = `{
+		"data": {
+			"actor": {
+				"entityManagement": {
+					"entity": {
+						"__typename": "EntityManagementAiEvaluationConfigEntity",
+						"id": "` + testEvaluationConfigID + `",
+						"name": "Evaluation config",
+						"type": "AI_EVALUATION_CONFIG",
+						"enabled": true,
+						"scope": {"id": "11859098", "type": "ACCOUNT"},
+						"managedEvaluationsEntity": {
+							"id": "managed-id",
+							"evaluations": [
+								{"evaluationType": "TOXICITY", "enabled": true, "threshold": 0.5, "additionalParameters": []},
+								{"evaluationType": "ANSWER_RELEVANCY", "enabled": false, "threshold": 0.7, "additionalParameters": [{"key": "mode", "value": "strict"}]}
+							]
+						}
+					}
+				}
+			}
+		}
+	}`
+
+	testCustomEvaluationEntityResponseJSON = `{
+		"data": {
+			"actor": {
+				"entityManagement": {
+					"entity": {
+						"__typename": "EntityManagementCustomEvaluationEntity",
+						"id": "` + testCustomEvalID + `",
+						"name": "Refund judge",
+						"type": "CUSTOM_EVALUATION",
+						"description": "scores refund answers",
+						"enabled": true,
+						"scope": {"id": "11859098", "type": "ACCOUNT"},
+						"tags": [{"key": "team", "values": ["aim"]}]
+					}
+				}
+			}
+		}
+	}`
+
+	testCustomEvaluationSearchResponseJSON = `{
+		"data": {
+			"actor": {
+				"entityManagement": {
+					"entitySearch": {
+						"entities": [
+							{"__typename": "EntityManagementCustomEvaluationEntity", "id": "` + testCustomEvalID + `", "name": "Refund judge", "type": "CUSTOM_EVALUATION", "enabled": true, "scope": {"id": "11859098", "type": "ACCOUNT"}},
+							{"__typename": "EntityManagementCustomEvaluationEntity", "id": "second-id", "name": "Tone judge", "type": "CUSTOM_EVALUATION", "enabled": false, "scope": {"id": "11859098", "type": "ACCOUNT"}}
+						],
+						"nextCursor": "next-page-cursor"
+					}
+				}
+			}
+		}
+	}`
+)
+
+func TestUnitGetEntity_AiEvaluationConfig(t *testing.T) {
+	t.Parallel()
+
+	client, lastRequest := newMockResponseCapturingRequest(t, testEvaluationConfigEntityResponseJSON, http.StatusOK)
+
+	result, err := client.GetEntity(testEvaluationConfigID)
+	require.NoError(t, err)
+	require.NotNil(t, result)
+
+	assert.Equal(t, testEvaluationConfigID, lastRequest.Variables["id"])
+	assert.Contains(t, lastRequest.Query, "entity(")
+	assertQueryAsksForNoUnreadableFields(t, lastRequest.Query)
+
+	// The managed evaluations config uses the same names a custom evaluation hides, so they are asked for here.
+	assert.Contains(t, lastRequest.Query, "managedEvaluationsEntity")
+	assert.Contains(t, lastRequest.Query, "evaluationType")
+	assert.Contains(t, lastRequest.Query, "threshold")
+
+	config, ok := (*result).(*EntityManagementAiEvaluationConfigEntity)
+	require.True(t, ok, "expected *EntityManagementAiEvaluationConfigEntity, got %T", *result)
+
+	assert.Equal(t, testEvaluationConfigID, config.ID)
+	assert.Equal(t, "Evaluation config", config.Name)
+	assert.Equal(t, EntityManagementScopedReference{ID: "11859098", Type: EntityManagementEntityScopeTypes.ACCOUNT}, config.Scope)
+	assert.True(t, config.Enabled)
+
+	evals := config.ManagedEvaluationsEntity.Evaluations
+	require.Len(t, evals, 2)
+	assert.Equal(t, EntityManagementManagedEvaluationType("TOXICITY"), evals[0].EvaluationType)
+	assert.True(t, evals[0].Enabled)
+	assert.InDelta(t, 0.5, evals[0].Threshold, 0.0001)
+	assert.Equal(t, EntityManagementManagedEvaluationType("ANSWER_RELEVANCY"), evals[1].EvaluationType)
+	assert.False(t, evals[1].Enabled)
+	assert.Equal(t, []EntityManagementAdditionalParameter{{Key: "mode", Value: "strict"}}, evals[1].AdditionalParameters)
+}
+
+func TestUnitGetEntity_CustomEvaluation(t *testing.T) {
+	t.Parallel()
+
+	client, lastRequest := newMockResponseCapturingRequest(t, testCustomEvaluationEntityResponseJSON, http.StatusOK)
+
+	result, err := client.GetEntity(testCustomEvalID)
+	require.NoError(t, err)
+	require.NotNil(t, result)
+
+	assert.Equal(t, testCustomEvalID, lastRequest.Variables["id"])
+	assertQueryAsksForNoUnreadableFields(t, lastRequest.Query)
+
+	evaluation, ok := (*result).(*EntityManagementCustomEvaluationEntity)
+	require.True(t, ok, "expected *EntityManagementCustomEvaluationEntity, got %T", *result)
+
+	assert.Equal(t, testCustomEvalID, evaluation.ID)
+	assert.Equal(t, "Refund judge", evaluation.Name)
+	assert.Equal(t, "scores refund answers", evaluation.Description)
+	assert.True(t, evaluation.Enabled)
+	assert.Equal(t, EntityManagementScopedReference{ID: "11859098", Type: EntityManagementEntityScopeTypes.ACCOUNT}, evaluation.Scope)
+	assert.Equal(t, []EntityManagementTag{{Key: "team", Values: []string{"aim"}}}, evaluation.Tags)
+}
+
+func TestUnitGetEntitySearch_CustomEvaluations(t *testing.T) {
+	t.Parallel()
+
+	client, lastRequest := newMockResponseCapturingRequest(t, testCustomEvaluationSearchResponseJSON, http.StatusOK)
+
+	result, err := client.GetEntitySearch(nil, "type = 'CUSTOM_EVALUATION'")
+	require.NoError(t, err)
+	require.NotNil(t, result)
+
+	assert.Equal(t, "type = 'CUSTOM_EVALUATION'", lastRequest.Variables["query"])
+	assertQueryAsksForNoUnreadableFields(t, lastRequest.Query)
+
+	assert.Equal(t, "next-page-cursor", result.NextCursor)
+	require.Len(t, result.Entities, 2)
+
+	first, ok := result.Entities[0].(*EntityManagementCustomEvaluationEntity)
+	require.True(t, ok, "expected *EntityManagementCustomEvaluationEntity, got %T", result.Entities[0])
+	assert.Equal(t, testCustomEvalID, first.ID)
+	assert.Equal(t, "Refund judge", first.Name)
+	assert.True(t, first.Enabled)
+
+	second, ok := result.Entities[1].(*EntityManagementCustomEvaluationEntity)
+	require.True(t, ok)
+	assert.Equal(t, "Tone judge", second.Name)
+	assert.False(t, second.Enabled)
+}
+
+func TestUnitGetEntitySearch_ProviderConfigsAskForNoUnreadableFields(t *testing.T) {
+	t.Parallel()
+
+	client, lastRequest := newMockResponseCapturingRequest(t, testProviderConfigSearchResponseJSON, http.StatusOK)
+
+	_, err := client.GetEntitySearch(nil, "type = 'AI_PROVIDER_CONFIG'")
+	require.NoError(t, err)
+
+	assertQueryAsksForNoUnreadableFields(t, lastRequest.Query)
 }

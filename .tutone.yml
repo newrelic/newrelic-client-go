@@ -2002,11 +2002,6 @@ packages:
             exclude_fields:
               - agents
               - tools
-              - providerType
-              - url
-              - apiKey
-              - apiKeyMasked
-              - allowlistedModels
           - name: entitySearch
             max_query_field_depth: 4
             exclude_fields:
@@ -2546,6 +2541,19 @@ packages:
             exclude_fields:
               - agents
               - tools
+              - providerType
+              - url
+              - apiKey
+              - apiKeyMasked
+              - allowlistedModels
+              - prompt
+              - rubrics
+              - evaluationScope
+              - modelConfig
+              - providerConfig
+              - criteriaConfig
+              - scorePolarity
+              - lastCompletedStep
           - name: entitySearch
             max_query_field_depth: 4
             exclude_fields:
@@ -2556,6 +2564,14 @@ packages:
               - apiKey
               - apiKeyMasked
               - allowlistedModels
+              - prompt
+              - rubrics
+              - evaluationScope
+              - modelConfig
+              - providerConfig
+              - criteriaConfig
+              - scorePolarity
+              - lastCompletedStep
             include_arguments:
               - "cursor"
       - path: ["actor", "account", "aimDataset"]
