@@ -73,6 +73,36 @@ var (
 		}
 	}`
 
+	testProviderConfigID = "MTE4NTkwOTh8TkdFUHxBSV9QUk9WSURFUl9DT05GSUd8MDFhMjc3ZTgtYTQxOC03ZjQ5LWJjMTgtMDhlMzRiN2E1OTgz"
+
+	testProviderConfigSearchResponseJSON = `{
+		"data": {
+			"actor": {
+				"entityManagement": {
+					"entitySearch": {
+						"entities": [
+							{
+								"__typename": "EntityManagementAiProviderConfigEntity",
+								"id": "MTE4NTkwOTh8TkdFUHxBSV9QUk9WSURFUl9DT05GSUd8MDFhMjc3ZTgtYTQxOC03ZjQ5LWJjMTgtMDhlMzRiN2E1OTgz",
+								"name": "Bedrock judge",
+								"type": "AI_PROVIDER_CONFIG",
+								"description": "judge model for evals",
+								"enabled": true,
+								"scope": {"id": "11859098", "type": "ACCOUNT"},
+								"additionalParams": [{"key": "region", "value": "us-east-1"}],
+								"tags": [{"key": "team", "values": ["aim"]}],
+								"metadata": {"createdAt": 1794851282478, "updatedAt": 1794851282675, "version": 1}
+							},
+							{"__typename": "EntityManagementAiProviderConfigEntity", "id": "disabled-id", "name": "disabled", "enabled": false},
+							{"__typename": "EntityManagementAiProviderConfigEntity", "id": "never-toggled-id", "name": "never toggled", "enabled": null}
+						],
+						"nextCursor": null
+					}
+				}
+			}
+		}
+	}`
+
 	testDatasetDeleteResponseJSON = `{
 		"data": {
 			"aimDatasetDelete": {
@@ -163,6 +193,41 @@ func TestUnitGetEntitySearch_DatasetVersions(t *testing.T) {
 	assert.Equal(t, 1, version.Version)
 	assert.Equal(t, "Initial version", version.Message)
 	assert.Equal(t, 9000, version.RecordCount)
+}
+
+func TestUnitGetEntitySearch_AiProviderConfigs(t *testing.T) {
+	t.Parallel()
+
+	client, lastRequest := newMockResponseCapturingRequest(t, testProviderConfigSearchResponseJSON, http.StatusOK)
+
+	result, err := client.GetEntitySearch(nil, "type = 'AI_PROVIDER_CONFIG'")
+	require.NoError(t, err)
+	require.NotNil(t, result)
+
+	for _, field := range []string{"providerType", "url", "apiKey", "apiKeyMasked", "allowlistedModels"} {
+		assert.NotContains(t, lastRequest.Query, field)
+	}
+
+	require.Len(t, result.Entities, 3)
+	providers := make([]*EntityManagementAiProviderConfigEntity, 0, len(result.Entities))
+	for _, e := range result.Entities {
+		provider, ok := e.(*EntityManagementAiProviderConfigEntity)
+		require.True(t, ok, "expected *EntityManagementAiProviderConfigEntity, got %T", e)
+		providers = append(providers, provider)
+	}
+
+	assert.Equal(t, testProviderConfigID, providers[0].ID)
+	assert.Equal(t, "Bedrock judge", providers[0].Name)
+	assert.Equal(t, "judge model for evals", providers[0].Description)
+	assert.Equal(t, EntityManagementScopedReference{ID: "11859098", Type: EntityManagementEntityScopeTypes.ACCOUNT}, providers[0].Scope)
+	assert.Equal(t, []EntityManagementAdditionalParameter{{Key: "region", Value: "us-east-1"}}, providers[0].AdditionalParams)
+	assert.Equal(t, []EntityManagementTag{{Key: "team", Values: []string{"aim"}}}, providers[0].Tags)
+
+	require.NotNil(t, providers[0].Enabled)
+	assert.True(t, *providers[0].Enabled)
+	require.NotNil(t, providers[1].Enabled)
+	assert.False(t, *providers[1].Enabled)
+	assert.Nil(t, providers[2].Enabled)
 }
 
 func TestUnitGetEntitySearch_SendsCursorVariable(t *testing.T) {

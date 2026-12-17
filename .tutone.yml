@@ -2541,6 +2541,11 @@ packages:
             exclude_fields:
               - agents
               - tools
+              - providerType
+              - url
+              - apiKey
+              - apiKeyMasked
+              - allowlistedModels
             include_arguments:
               - "cursor"
       - path: ["actor", "account", "aimDataset"]
@@ -2567,6 +2572,10 @@ packages:
         include_implementations:
           - EntityManagementAimDatasetEntity
           - EntityManagementAimDatasetVersionEntity
+          - EntityManagementAiProviderConfigEntity
+      - name: EntityManagementAiProviderConfigEntity
+        skip_type_create: true
+      - name: EntityManagementAdditionalParameter
       - name: AimDatasetDeleteInput
       - name: AimDatasetDeleteResult
       - name: AimDatasetDeleteVersionInput

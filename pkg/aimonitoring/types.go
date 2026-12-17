@@ -1271,6 +1271,14 @@ type EntityManagementActorStitchedFields struct {
 	EntitySearch EntityManagementEntitySearchResult `json:"entitySearch,omitempty"`
 }
 
+// EntityManagementAdditionalParameter - Key-value pair for additional configuration
+type EntityManagementAdditionalParameter struct {
+	// Parameter name
+	Key string `json:"key,omitempty"`
+	// Parameter value
+	Value string `json:"value,omitempty"`
+}
+
 // EntityManagementAimDatasetEntity - A versioned, account-scoped collection of test records (input/expected/context fixtures) used to seed playgrounds and experiments.
 type EntityManagementAimDatasetEntity struct {
 	// A short description of the dataset.
@@ -3021,6 +3029,16 @@ func UnmarshalEntityManagementEntityInterface(b []byte) (*EntityManagementEntity
 		}
 
 		switch typeName {
+		case "EntityManagementAiProviderConfigEntity":
+			var interfaceType EntityManagementAiProviderConfigEntity
+			err = json.Unmarshal(b, &interfaceType)
+			if err != nil {
+				return nil, err
+			}
+
+			var xxx EntityManagementEntityInterface = &interfaceType
+
+			return &xxx, nil
 		case "EntityManagementAimDatasetEntity":
 			var interfaceType EntityManagementAimDatasetEntity
 			err = json.Unmarshal(b, &interfaceType)
