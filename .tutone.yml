@@ -2002,11 +2002,6 @@ packages:
             exclude_fields:
               - agents
               - tools
-              - providerType
-              - url
-              - apiKey
-              - apiKeyMasked
-              - allowlistedModels
           - name: entitySearch
             max_query_field_depth: 4
             exclude_fields:
@@ -2526,6 +2521,11 @@ packages:
   # Also change `cursor string` to `cursor *string` in GetEntitySearch and GetRecords (and their
   # WithContext variants). Tutone emits a plain string, so the first page sends `cursor: ""`,
   # which NerdGraph rejects with "Invalid cursor". A nil pointer sends null.
+  # Finally, remove `evaluationType` and `threshold` from the `EntityManagementCustomEvaluationEntity`
+  # fragment of every query in aimonitoring_api.go (getEntityQuery and getEntitySearchQuery). A customer
+  # API key cannot read them there, and they cannot go under exclude_fields because the managed
+  # evaluations config (`EntityManagementAiEvaluationConfigEntity`) has fields with the same names, which
+  # must stay. TestUnitQueries_CustomEvaluationFragmentHasNoEvaluationTypeOrThreshold fails if they come back.
   ###########################################
   - name: aimonitoring
     path: pkg/aimonitoring
@@ -2546,6 +2546,19 @@ packages:
             exclude_fields:
               - agents
               - tools
+              - providerType
+              - url
+              - apiKey
+              - apiKeyMasked
+              - allowlistedModels
+              - prompt
+              - rubrics
+              - evaluationScope
+              - modelConfig
+              - providerConfig
+              - criteriaConfig
+              - scorePolarity
+              - lastCompletedStep
           - name: entitySearch
             max_query_field_depth: 4
             exclude_fields:
@@ -2556,6 +2569,14 @@ packages:
               - apiKey
               - apiKeyMasked
               - allowlistedModels
+              - prompt
+              - rubrics
+              - evaluationScope
+              - modelConfig
+              - providerConfig
+              - criteriaConfig
+              - scorePolarity
+              - lastCompletedStep
             include_arguments:
               - "cursor"
       - path: ["actor", "account", "aimDataset"]
