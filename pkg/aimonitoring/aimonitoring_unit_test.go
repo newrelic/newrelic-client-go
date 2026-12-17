@@ -9,6 +9,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"regexp"
+	"strings"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -781,4 +782,79 @@ func TestUnitGetEntitySearch_ProviderConfigsAskForNoUnreadableFields(t *testing.
 	require.NoError(t, err)
 
 	assertQueryAsksForNoUnreadableFields(t, lastRequest.Query)
+}
+
+// fragmentBodies returns the selection set of every `... on <typeName> { ... }` fragment in a query.
+func fragmentBodies(t *testing.T, query, typeName string) []string {
+	t.Helper()
+
+	marker := "... on " + typeName + " {"
+
+	var bodies []string
+
+	for from := 0; ; {
+		i := strings.Index(query[from:], marker)
+		if i < 0 {
+			return bodies
+		}
+
+		start := from + i + len(marker)
+		depth := 1
+
+		end := start
+		for ; end < len(query) && depth > 0; end++ {
+			switch query[end] {
+			case '{':
+				depth++
+			case '}':
+				depth--
+			}
+		}
+
+		require.Zero(t, depth, "unbalanced braces in the %s fragment", typeName)
+
+		bodies = append(bodies, query[start:end-1])
+		from = end
+	}
+}
+
+// evaluationType and threshold are not readable by a customer API key on a custom evaluation, but they cannot be
+// listed under exclude_fields: the managed evaluations config has fields with the same names, which must stay.
+// So they are removed from the custom evaluation fragment by hand after regenerating (see the WARNING above the
+// aimonitoring package in .tutone.yml), and this test fails if a regeneration brings them back.
+func TestUnitQueries_CustomEvaluationFragmentHasNoEvaluationTypeOrThreshold(t *testing.T) {
+	t.Parallel()
+
+	queries := map[string]string{
+		"getEntityQuery":       getEntityQuery,
+		"getEntitySearchQuery": getEntitySearchQuery,
+	}
+
+	for name, query := range queries {
+		query := query
+
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+
+			fragments := fragmentBodies(t, query, "EntityManagementCustomEvaluationEntity")
+			require.NotEmpty(t, fragments, "the query has no EntityManagementCustomEvaluationEntity fragment, so this test would check nothing")
+
+			for i, fragment := range fragments {
+				for _, field := range []string{"evaluationType", "threshold"} {
+					assert.False(t, regexp.MustCompile(`\b`+field+`\b`).MatchString(fragment),
+						"fragment %d of the custom evaluation in %s asks for %q: remove it after regenerating", i+1, name, field)
+				}
+			}
+		})
+	}
+
+	// The managed evaluations config keeps them: the check above must not be satisfied by removing them everywhere.
+	for name, query := range queries {
+		fragments := fragmentBodies(t, query, "EntityManagementAiEvaluationConfigEntity")
+		require.NotEmpty(t, fragments, "%s has no EntityManagementAiEvaluationConfigEntity fragment", name)
+
+		joined := strings.Join(fragments, "\n")
+		assert.Contains(t, joined, "evaluationType", "%s: the managed evaluations config needs evaluationType", name)
+		assert.Contains(t, joined, "threshold", "%s: the managed evaluations config needs threshold", name)
+	}
 }
