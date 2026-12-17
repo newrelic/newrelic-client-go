@@ -1,3 +1,8 @@
+<a name="v2.103.0"></a>
+## [v2.103.0] - 2026-12-17
+### Features
+- **aimonitoring:** add ai provider config entities to entity search ([#1543](https://github.com/newrelic/newrelic-client-go/issues/1543))
+
 <a name="v2.102.4"></a>
 ## [v2.102.4] - 2026-12-16
 ### Bug Fixes
@@ -2480,7 +2485,8 @@
 - extract paging implementation
 - rename packages for clarity, promote Config to the public package
 
-[Unreleased]: https://github.com/newrelic/newrelic-client-go/compare/v2.102.4...HEAD
+[Unreleased]: https://github.com/newrelic/newrelic-client-go/compare/v2.103.0...HEAD
+[v2.103.0]: https://github.com/newrelic/newrelic-client-go/compare/v2.102.4...v2.103.0
 [v2.102.4]: https://github.com/newrelic/newrelic-client-go/compare/v2.102.3...v2.102.4
 [v2.102.3]: https://github.com/newrelic/newrelic-client-go/compare/v2.102.2...v2.102.3
 [v2.102.2]: https://github.com/newrelic/newrelic-client-go/compare/v2.102.1...v2.102.2
