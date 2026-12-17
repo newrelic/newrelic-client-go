@@ -17,3 +17,17 @@ type AimDatasetInsertRecordInput struct {
 	// The records to insert.
 	Records []AimDatasetRecordInput `json:"records"`
 }
+
+type EntityManagementAiProviderConfigEntity struct {
+	AdditionalParams []EntityManagementAdditionalParameter `json:"additionalParams,omitempty"`
+	Description      string                                `json:"description,omitempty"`
+	Enabled          *bool                                 `json:"enabled,omitempty"`
+	ID               string                                `json:"id"`
+	Metadata         EntityManagementMetadata              `json:"metadata"`
+	Name             string                                `json:"name"`
+	Scope            EntityManagementScopedReference       `json:"scope"`
+	Tags             []EntityManagementTag                 `json:"tags"`
+	Type             string                                `json:"type"`
+}
+
+func (x *EntityManagementAiProviderConfigEntity) ImplementsEntityManagementEntity() {}

@@ -318,6 +318,50 @@ const getEntitySearchQuery = `query(
 			values
 		}
 		type
+		... on EntityManagementAiProviderConfigEntity {
+			__typename
+			additionalParams {
+				key
+				value
+			}
+			description
+			enabled
+			metadata {
+				createdAt
+				createdBy {
+					__typename
+					id
+					type
+					... on EntityManagementSystemActor {
+						__typename
+					}
+					... on EntityManagementUserActor {
+						__typename
+					}
+				}
+				updatedAt
+				updatedBy {
+					__typename
+					id
+					type
+					... on EntityManagementSystemActor {
+						__typename
+					}
+					... on EntityManagementUserActor {
+						__typename
+					}
+				}
+				version
+			}
+			scope {
+				id
+				type
+			}
+			tags {
+				key
+				values
+			}
+		}
 		... on EntityManagementAimDatasetEntity {
 			__typename
 			description
