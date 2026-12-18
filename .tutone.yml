@@ -2099,6 +2099,8 @@ packages:
         field_type_override: "*FleetControlFleetMembersFilterInput"
       - name: FleetControlOperatingSystemCreateInput
         field_type_override: "*FleetControlOperatingSystemCreateInput"
+      - name: FleetControlFleetTraitsCreateInput
+        field_type_override: "*FleetControlFleetTraitsCreateInput"
       - name: EntityManagementEntity
         include_implementations:
           - EntityManagementFleetEntity

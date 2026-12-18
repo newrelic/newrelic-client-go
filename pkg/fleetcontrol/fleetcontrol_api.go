@@ -138,6 +138,10 @@ const FleetControlCreateFleetMutation = `mutation(
 			key
 			values
 		}
+		traits {
+			agentControlMode
+			products
+		}
 		type
 	}
 } }`
@@ -478,6 +482,10 @@ const FleetControlUpdateFleetMutation = `mutation(
 		tags {
 			key
 			values
+		}
+		traits {
+			agentControlMode
+			products
 		}
 		type
 	}
@@ -924,6 +932,10 @@ const getEntityQuery = `query(
 			key
 			values
 		}
+		traits {
+			agentControlMode
+			products
+		}
 	}
 } } } }`
 
@@ -1238,6 +1250,10 @@ const getEntitySearchQuery = `query(
 			tags {
 				key
 				values
+			}
+			traits {
+				agentControlMode
+				products
 			}
 		}
 	}

@@ -4,12 +4,14 @@
 // Package-level coverage note
 //
 // These integration tests use a dedicated fleet account (NEW_RELIC_FLEET_TEST_*)
-// and are organised into three focused workflows:
+// and are organised into four focused workflows:
 //
 //  1. Fleet lifecycle  – create, update, read, search, delete a fleet.
 //  2. Configuration lifecycle – create a config, add versions, read by version,
 //     list all versions, delete a version, delete the config.
 //  3. Deployment & managed-entity search – read-only searches only.
+//  4. Fleet traits – create fleets with each agent control mode, read the
+//     traits back, and check that the API rejects invalid combinations.
 //
 // What is intentionally NOT covered and why:
 //
@@ -314,4 +316,196 @@ func TestIntegrationDeploymentAndManagedEntitySearch(t *testing.T) {
 		require.NotNil(t, membersResp)
 		// Zero members is fine; we just confirm the API round-trips cleanly
 	}
+}
+
+// TestIntegrationFleetTraitsFullManagement creates a HOST fleet with the
+// FULL_MANAGEMENT mode and no products. Traits can't change after create, so
+// the update must keep them.
+func TestIntegrationFleetTraitsFullManagement(t *testing.T) {
+	t.Parallel()
+
+	_, err := mock.GetFleetTestAccountID()
+	if err != nil {
+		t.Skipf("%s", err)
+	}
+
+	client := newIntegrationTestClient(t)
+
+	fleetName := fmt.Sprintf("integration-test-fleet-traits-full-%d", time.Now().UnixNano())
+	createResp, err := client.FleetControlCreateFleet(FleetControlFleetEntityCreateInput{
+		Name:              fleetName,
+		ManagedEntityType: FleetControlManagedEntityTypeTypes.HOST,
+		Scope: FleetControlScopedReferenceInput{
+			ID:   testOrganizationID,
+			Type: FleetControlEntityScopeTypes.ORGANIZATION,
+		},
+		OperatingSystem: &FleetControlOperatingSystemCreateInput{
+			Type: FleetControlOperatingSystemTypeTypes.LINUX,
+		},
+		Traits: &FleetControlFleetTraitsCreateInput{
+			AgentControlMode: FleetControlFleetAgentControlModeTypes.FULL_MANAGEMENT,
+		},
+	})
+	require.NoError(t, err)
+	require.NotNil(t, createResp)
+	fleetID := createResp.Entity.ID
+	require.NotEmpty(t, fleetID)
+	defer func() { _, _ = client.FleetControlDeleteFleet(fleetID) }() // best-effort cleanup
+
+	require.Equal(t, FleetControlFleetAgentControlModeTypes.FULL_MANAGEMENT, createResp.Entity.Traits.AgentControlMode)
+	require.Empty(t, createResp.Entity.Traits.Products)
+
+	updateResp, err := client.FleetControlUpdateFleet(FleetControlUpdateFleetEntityInput{
+		Name: fleetName + "-updated",
+	}, fleetID)
+	require.NoError(t, err)
+	require.NotNil(t, updateResp)
+	require.Equal(t, FleetControlFleetAgentControlModeTypes.FULL_MANAGEMENT, updateResp.Entity.Traits.AgentControlMode)
+	require.Empty(t, updateResp.Entity.Traits.Products)
+
+	fleetEntity := getFleetEntity(t, client, fleetID)
+	require.Equal(t, EntityManagementFleetAgentControlModeTypes.FULL_MANAGEMENT, fleetEntity.Traits.AgentControlMode)
+	require.Empty(t, fleetEntity.Traits.Products)
+}
+
+// TestIntegrationFleetTraitsConfigAgentsOnly creates a KUBERNETESCLUSTER fleet
+// with the CONFIG_AGENTS_ONLY mode and the PIPELINE_CONTROL_GATEWAY product,
+// then reads the traits back through GetEntity and GetEntitySearch.
+func TestIntegrationFleetTraitsConfigAgentsOnly(t *testing.T) {
+	t.Parallel()
+
+	_, err := mock.GetFleetTestAccountID()
+	if err != nil {
+		t.Skipf("%s", err)
+	}
+
+	client := newIntegrationTestClient(t)
+
+	fleetName := fmt.Sprintf("integration-test-fleet-traits-config-%d", time.Now().UnixNano())
+	createResp, err := client.FleetControlCreateFleet(FleetControlFleetEntityCreateInput{
+		Name:              fleetName,
+		ManagedEntityType: FleetControlManagedEntityTypeTypes.KUBERNETESCLUSTER,
+		Scope: FleetControlScopedReferenceInput{
+			ID:   testOrganizationID,
+			Type: FleetControlEntityScopeTypes.ORGANIZATION,
+		},
+		Traits: &FleetControlFleetTraitsCreateInput{
+			AgentControlMode: FleetControlFleetAgentControlModeTypes.CONFIG_AGENTS_ONLY,
+			Products:         []FleetControlFleetProduct{FleetControlFleetProductTypes.PIPELINE_CONTROL_GATEWAY},
+		},
+	})
+	require.NoError(t, err)
+	require.NotNil(t, createResp)
+	fleetID := createResp.Entity.ID
+	require.NotEmpty(t, fleetID)
+	defer func() { _, _ = client.FleetControlDeleteFleet(fleetID) }() // best-effort cleanup
+
+	require.Equal(t, FleetControlFleetAgentControlModeTypes.CONFIG_AGENTS_ONLY, createResp.Entity.Traits.AgentControlMode)
+	require.Equal(t, []FleetControlFleetProduct{FleetControlFleetProductTypes.PIPELINE_CONTROL_GATEWAY}, createResp.Entity.Traits.Products)
+
+	wantMode := EntityManagementFleetAgentControlModeTypes.CONFIG_AGENTS_ONLY
+	wantProducts := []EntityManagementFleetProduct{EntityManagementFleetProductTypes.PIPELINE_CONTROL_GATEWAY}
+
+	fleetEntity := getFleetEntity(t, client, fleetID)
+	require.Equal(t, wantMode, fleetEntity.Traits.AgentControlMode)
+	require.Equal(t, wantProducts, fleetEntity.Traits.Products)
+
+	searched := findFleetInSearch(t, client, fleetID)
+	require.Equal(t, wantMode, searched.Traits.AgentControlMode)
+	require.Equal(t, wantProducts, searched.Traits.Products)
+}
+
+// findFleetInSearch pages through the FLEET entity search until it finds
+// fleetID. The search accepts only a type filter, so it can't filter by ID.
+func findFleetInSearch(t *testing.T, client Fleetcontrol, fleetID string) *EntityManagementFleetEntity {
+	t.Helper()
+
+	var cursor *string
+	for page := 0; page < 50; page++ {
+		searchResp, err := client.GetEntitySearch(cursor, "type = 'FLEET'")
+		require.NoError(t, err)
+		require.NotNil(t, searchResp)
+		for _, e := range searchResp.Entities {
+			if fe, ok := e.(*EntityManagementFleetEntity); ok && fe.ID == fleetID {
+				return fe
+			}
+		}
+		if searchResp.NextCursor == "" {
+			break
+		}
+		next := searchResp.NextCursor
+		cursor = &next
+	}
+	require.Failf(t, "fleet not found", "fleet %s not found in entity search results", fleetID)
+	return nil
+}
+
+// TestIntegrationFleetTraitsInvalid checks that the API rejects trait
+// combinations it does not allow.
+func TestIntegrationFleetTraitsInvalid(t *testing.T) {
+	t.Parallel()
+
+	_, err := mock.GetFleetTestAccountID()
+	if err != nil {
+		t.Skipf("%s", err)
+	}
+
+	client := newIntegrationTestClient(t)
+
+	cases := []struct {
+		name              string
+		managedEntityType FleetControlManagedEntityType
+		operatingSystem   *FleetControlOperatingSystemCreateInput
+		products          []FleetControlFleetProduct
+		wantErr           string
+	}{
+		{
+			name:              "config agents only on a host fleet",
+			managedEntityType: FleetControlManagedEntityTypeTypes.HOST,
+			operatingSystem:   &FleetControlOperatingSystemCreateInput{Type: FleetControlOperatingSystemTypeTypes.LINUX},
+			products:          []FleetControlFleetProduct{FleetControlFleetProductTypes.PIPELINE_CONTROL_GATEWAY},
+			wantErr:           "KUBERNETESCLUSTER",
+		},
+		{
+			name:              "config agents only without the PCG product",
+			managedEntityType: FleetControlManagedEntityTypeTypes.KUBERNETESCLUSTER,
+			wantErr:           "PIPELINE_CONTROL_GATEWAY",
+		},
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			resp, err := client.FleetControlCreateFleet(FleetControlFleetEntityCreateInput{
+				Name:              fmt.Sprintf("integration-test-fleet-traits-invalid-%d", time.Now().UnixNano()),
+				ManagedEntityType: tc.managedEntityType,
+				OperatingSystem:   tc.operatingSystem,
+				Scope: FleetControlScopedReferenceInput{
+					ID:   testOrganizationID,
+					Type: FleetControlEntityScopeTypes.ORGANIZATION,
+				},
+				Traits: &FleetControlFleetTraitsCreateInput{
+					AgentControlMode: FleetControlFleetAgentControlModeTypes.CONFIG_AGENTS_ONLY,
+					Products:         tc.products,
+				},
+			})
+			if resp != nil && resp.Entity.ID != "" {
+				_, _ = client.FleetControlDeleteFleet(resp.Entity.ID) // best-effort cleanup
+			}
+			require.Error(t, err)
+			require.Contains(t, err.Error(), tc.wantErr)
+		})
+	}
+}
+
+func getFleetEntity(t *testing.T, client Fleetcontrol, fleetID string) *EntityManagementFleetEntity {
+	t.Helper()
+
+	entity, err := client.GetEntity(fleetID)
+	require.NoError(t, err)
+	require.NotNil(t, entity)
+
+	fleetEntity, ok := (*entity).(*EntityManagementFleetEntity)
+	require.True(t, ok, "expected *EntityManagementFleetEntity")
+	require.Equal(t, fleetID, fleetEntity.ID)
+	return fleetEntity
 }
