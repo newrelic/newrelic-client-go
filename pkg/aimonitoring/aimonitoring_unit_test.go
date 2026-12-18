@@ -858,3 +858,143 @@ func TestUnitQueries_CustomEvaluationFragmentHasNoEvaluationTypeOrThreshold(t *t
 		assert.Contains(t, joined, "threshold", "%s: the managed evaluations config needs threshold", name)
 	}
 }
+
+const (
+	testPlaygroundEntityGUID = "MTE4NTkwOTh8TkdFUHxBSV9QTEFZR1JPVU5EfDAxYTM4MTVhLTAwMDEtN2Y0OS1iYzE4LTA4ZTM0YjdhNTk4Mw"
+	testPlaygroundRunID      = "8e1685e7-b64e-4865-b3bc-b4166e69d608"
+)
+
+var (
+	testRunPlaygroundResponseJSON = `{"data": {"aiPlaygroundRunPlayground": {"runId": "` + testPlaygroundRunID + `"}}}`
+
+	testPlaygroundSearchResponseJSON = `{
+		"data": {
+			"actor": {
+				"entityManagement": {
+					"entitySearch": {
+						"entities": [
+							{"__typename": "EntityManagementAiPlaygroundEntity", "id": "` + testPlaygroundEntityGUID + `", "name": "123:11859098:defaultconfig", "type": "AI_PLAYGROUND", "scope": {"id": "11859098", "type": "ACCOUNT"}, "versionCount": 2},
+							{"__typename": "EntityManagementAiPlaygroundEntity", "id": "other-id", "name": "456:11859098:defaultconfig", "type": "AI_PLAYGROUND", "scope": {"id": "11859098", "type": "ACCOUNT"}}
+						],
+						"nextCursor": "next-page-cursor"
+					}
+				}
+			}
+		}
+	}`
+)
+
+func testRunPlaygroundInput() AiPlaygroundRunPlaygroundInput {
+	return AiPlaygroundRunPlaygroundInput{
+		PlaygroundEntityGUID: testPlaygroundEntityGUID,
+		Evaluators:           []string{"TOXICITY"},
+		Variations: []AiPlaygroundPlaygroundVariationInput{{
+			VariationId: "variant_1",
+			LabelName:   "Variant A",
+			ProviderId:  "provider-id",
+			ModelId:     "gpt-4o",
+			ModelParams: []AiPlaygroundPlaygroundModelParam{{Key: "temperature", Value: "0.2"}},
+			Messages:    []AiPlaygroundPlaygroundMessageInput{{Role: "USER", Content: "Say {{word}}"}},
+		}},
+		Inputs: []AiPlaygroundPlaygroundInputRow{{
+			InputId: "input_1",
+			Values:  []AiPlaygroundPlaygroundVariableValue{{Name: "word", Value: "hi"}},
+		}},
+	}
+}
+
+func TestUnitAiPlaygroundRunPlayground(t *testing.T) {
+	t.Parallel()
+
+	client, lastRequest := newMockResponseCapturingRequest(t, testRunPlaygroundResponseJSON, http.StatusOK)
+
+	result, err := client.AiPlaygroundRunPlayground(testRunPlaygroundInput())
+	require.NoError(t, err)
+	require.NotNil(t, result)
+	assert.Equal(t, testPlaygroundRunID, result.RunId)
+
+	assert.Contains(t, lastRequest.Query, "aiPlaygroundRunPlayground(")
+	assert.Contains(t, lastRequest.Query, "runId")
+
+	run, ok := lastRequest.Variables["run"].(map[string]interface{})
+	require.True(t, ok, "the argument is named run, not input")
+
+	assert.Equal(t, testPlaygroundEntityGUID, run["playgroundEntityGuid"])
+	assert.Equal(t, []interface{}{"TOXICITY"}, run["evaluators"])
+	assert.NotContains(t, run, "dataset", "a run without a dataset must not send an empty dataset object")
+
+	variations, ok := run["variations"].([]interface{})
+	require.True(t, ok)
+	require.Len(t, variations, 1)
+	assert.Equal(t, map[string]interface{}{
+		"variationId": "variant_1",
+		"labelName":   "Variant A",
+		"providerId":  "provider-id",
+		"modelId":     "gpt-4o",
+		"modelParams": []interface{}{map[string]interface{}{"key": "temperature", "value": "0.2"}},
+		"messages":    []interface{}{map[string]interface{}{"role": "USER", "content": "Say {{word}}"}},
+	}, variations[0])
+
+	assert.Equal(t, []interface{}{map[string]interface{}{
+		"inputId": "input_1",
+		"values":  []interface{}{map[string]interface{}{"name": "word", "value": "hi"}},
+	}}, run["inputs"])
+}
+
+func TestUnitAiPlaygroundRunPlayground_WithADataset(t *testing.T) {
+	t.Parallel()
+
+	client, lastRequest := newMockResponseCapturingRequest(t, testRunPlaygroundResponseJSON, http.StatusOK)
+
+	in := testRunPlaygroundInput()
+	in.Inputs = nil
+	in.Dataset = &AiPlaygroundPlaygroundDatasetInput{DatasetEntityGUID: testDatasetID, DatasetEntityVersion: testVersionID, Rows: []string{"0", "1"}}
+
+	_, err := client.AiPlaygroundRunPlayground(in)
+	require.NoError(t, err)
+
+	run := lastRequest.Variables["run"].(map[string]interface{})
+	assert.Equal(t, map[string]interface{}{
+		"datasetEntityGuid":    testDatasetID,
+		"datasetEntityVersion": testVersionID,
+		"rows":                 []interface{}{"0", "1"},
+	}, run["dataset"])
+	assert.NotContains(t, run, "inputs", "typed inputs are left out when a dataset gives the rows")
+}
+
+func TestUnitAiPlaygroundRunPlayground_Error(t *testing.T) {
+	t.Parallel()
+
+	client, _ := newMockResponseCapturingRequest(t, `{"errors": [{"message": "playground not found"}]}`, http.StatusOK)
+
+	result, err := client.AiPlaygroundRunPlayground(testRunPlaygroundInput())
+	require.Error(t, err)
+	assert.ErrorContains(t, err, "playground not found")
+	assert.Nil(t, result)
+}
+
+func TestUnitGetEntitySearch_AiPlaygrounds(t *testing.T) {
+	t.Parallel()
+
+	client, lastRequest := newMockResponseCapturingRequest(t, testPlaygroundSearchResponseJSON, http.StatusOK)
+
+	result, err := client.GetEntitySearch(nil, "type = 'AI_PLAYGROUND'")
+	require.NoError(t, err)
+	require.NotNil(t, result)
+
+	assert.Equal(t, "type = 'AI_PLAYGROUND'", lastRequest.Variables["query"])
+	assertQueryAsksForNoUnreadableFields(t, lastRequest.Query)
+	assert.Equal(t, "next-page-cursor", result.NextCursor)
+	require.Len(t, result.Entities, 2)
+
+	first, ok := result.Entities[0].(*EntityManagementAiPlaygroundEntity)
+	require.True(t, ok, "expected *EntityManagementAiPlaygroundEntity, got %T", result.Entities[0])
+	assert.Equal(t, testPlaygroundEntityGUID, first.ID)
+	assert.Equal(t, "123:11859098:defaultconfig", first.Name)
+	assert.Equal(t, EntityManagementScopedReference{ID: "11859098", Type: EntityManagementEntityScopeTypes.ACCOUNT}, first.Scope)
+	assert.Equal(t, 2, first.VersionCount)
+
+	second, ok := result.Entities[1].(*EntityManagementAiPlaygroundEntity)
+	require.True(t, ok)
+	assert.Equal(t, "456:11859098:defaultconfig", second.Name)
+}

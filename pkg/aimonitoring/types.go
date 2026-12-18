@@ -205,6 +205,25 @@ var AgentApplicationSettingsTracerTypes = struct {
 	OPT_OUT: "OPT_OUT",
 }
 
+// AiPlaygroundPlaygroundMessageRole - Who a chat message is attributed to.
+type AiPlaygroundPlaygroundMessageRole string
+
+var AiPlaygroundPlaygroundMessageRoleTypes = struct {
+	// A message from the model.
+	ASSISTANT AiPlaygroundPlaygroundMessageRole
+	// The system prompt.
+	SYSTEM AiPlaygroundPlaygroundMessageRole
+	// A message from the end user.
+	USER AiPlaygroundPlaygroundMessageRole
+}{
+	// A message from the model.
+	ASSISTANT: "ASSISTANT",
+	// The system prompt.
+	SYSTEM: "SYSTEM",
+	// A message from the end user.
+	USER: "USER",
+}
+
 // AimDatasetCsvMode - The input mode for a CSV-based dataset. Multi-turn is not supported for CSV imports.
 type AimDatasetCsvMode string
 
@@ -3252,6 +3271,88 @@ type AgentEnvironmentLoadedModuleAttribute struct {
 	Value string `json:"value"`
 }
 
+// AiPlaygroundPlaygroundDatasetInput - A dataset attached to a playground run.
+type AiPlaygroundPlaygroundDatasetInput struct {
+	// NGEP entity guid of the dataset.
+	DatasetEntityGUID string `json:"datasetEntityGuid"`
+	// Version of the dataset entity to use.
+	DatasetEntityVersion string `json:"datasetEntityVersion,omitempty"`
+	// list of row ID's
+	Rows []string `json:"rows"`
+}
+
+// AiPlaygroundPlaygroundInputRow - One input row; its inputId is carried onto completion/eval events as input_id.
+type AiPlaygroundPlaygroundInputRow struct {
+	// passing the dataset/input context
+	Context string `json:"context,omitempty"`
+	// Ground-truth output for this row, used only for evaluator scoring — never substituted into the prompt.
+	ExpectedOutput string `json:"expectedOutput,omitempty"`
+	// Input-row id; unique within the run.
+	InputId string `json:"inputId"`
+	// {{placeholder}} name → value substitutions for this row.
+	Values []AiPlaygroundPlaygroundVariableValue `json:"values,omitempty"`
+}
+
+// AiPlaygroundPlaygroundMessageInput - One chat message within a variation.
+type AiPlaygroundPlaygroundMessageInput struct {
+	// Message text; may contain {{placeholders}}.
+	Content string `json:"content"`
+	// Who this message is attributed to.
+	Role AiPlaygroundPlaygroundMessageRole `json:"role"`
+}
+
+// AiPlaygroundPlaygroundModelParam - One generation parameter (e.g. temperature) for a model call.
+type AiPlaygroundPlaygroundModelParam struct {
+	// Parameter name.
+	Key string `json:"key"`
+	// Parameter value.
+	Value string `json:"value"`
+}
+
+// AiPlaygroundPlaygroundVariableValue - A placeholder name → value substitution for one input row.
+type AiPlaygroundPlaygroundVariableValue struct {
+	// Placeholder name, without the surrounding {{}}.
+	Name string `json:"name"`
+	// Substitution value.
+	Value string `json:"value"`
+}
+
+// AiPlaygroundPlaygroundVariationInput - One variation = one board column.
+type AiPlaygroundPlaygroundVariationInput struct {
+	// label name if a user edited the name of variation
+	LabelName string `json:"labelName,omitempty"`
+	// Ordered chat messages; may contain {{placeholders}}. Must include at least one USER message; a SYSTEM message is optional.
+	Messages []AiPlaygroundPlaygroundMessageInput `json:"messages,omitempty"`
+	// BYOK model to invoke.
+	ModelId string `json:"modelId"`
+	// Generation parameters.
+	ModelParams []AiPlaygroundPlaygroundModelParam `json:"modelParams,omitempty"`
+	// provider id
+	ProviderId string `json:"providerId"`
+	// Unique id for this variation within the run; maps to variation_id on completion/eval events.
+	VariationId string `json:"variationId"`
+}
+
+// AiPlaygroundRunPlaygroundInput - Everything needed to execute one playground run.
+type AiPlaygroundRunPlaygroundInput struct {
+	// datasets as part of playground
+	Dataset *AiPlaygroundPlaygroundDatasetInput `json:"dataset,omitempty"`
+	// Managed evaluator metric names to run per completion (e.g. PROMPT_INJECTION, TOXICITY). Thresholds/models are owned by the managed-eval config, not per-run.
+	Evaluators []string `json:"evaluators"`
+	// Input rows to fan out over; completions = variations × inputs.
+	Inputs []AiPlaygroundPlaygroundInputRow `json:"inputs,omitempty"`
+	// NGEP entity guid of the account
+	PlaygroundEntityGUID string `json:"playgroundEntityGuid"`
+	// Prompt variations (board columns) to execute.
+	Variations []AiPlaygroundPlaygroundVariationInput `json:"variations,omitempty"`
+}
+
+// AiPlaygroundRunPlaygroundResult - Result of triggering a run.
+type AiPlaygroundRunPlaygroundResult struct {
+	// Server-generated run id; correlates all NRDB events. UI polls by this via NRQL.
+	RunId string `json:"runId"`
+}
+
 // AimDatasetAccountStitchedFields - Account-scoped fields for the AimDataset API.
 type AimDatasetAccountStitchedFields struct {
 	// Fetches a page of records from a specific dataset version.
@@ -5207,6 +5308,30 @@ type EntityManagementAiEvaluationConfigEntity struct {
 }
 
 func (x *EntityManagementAiEvaluationConfigEntity) ImplementsEntityManagementEntity() {}
+
+// EntityManagementAiPlaygroundEntity - A saved AI playground
+type EntityManagementAiPlaygroundEntity struct {
+	// The entity description.
+	Description string `json:"description,omitempty"`
+	// The entity's global unique identifier.
+	ID string `json:"id"`
+	// latest AiPlaygroundVersionEntity ID mapped
+	LatestVersionId string `json:"latestVersionId,omitempty"`
+	// Metadata about the entity.
+	Metadata EntityManagementMetadata `json:"metadata"`
+	// User-provided playground name.
+	Name string `json:"name"`
+	// The entity's scope.
+	Scope EntityManagementScopedReference `json:"scope"`
+	// Collection of tags.
+	Tags []EntityManagementTag `json:"tags"`
+	// The entity type.
+	Type string `json:"type"`
+	// The total number of versions that have been created for this playground's config.
+	VersionCount int `json:"versionCount,omitempty"`
+}
+
+func (x *EntityManagementAiPlaygroundEntity) ImplementsEntityManagementEntity() {}
 
 // EntityManagementAiToolEntity - Tool configuration for agentic-platform
 type EntityManagementAiToolEntity struct {
@@ -11007,6 +11132,16 @@ func UnmarshalEntityManagementEntityInterface(b []byte) (*EntityManagementEntity
 		switch typeName {
 		case "EntityManagementAiEvaluationConfigEntity":
 			var interfaceType EntityManagementAiEvaluationConfigEntity
+			err = json.Unmarshal(b, &interfaceType)
+			if err != nil {
+				return nil, err
+			}
+
+			var xxx EntityManagementEntityInterface = &interfaceType
+
+			return &xxx, nil
+		case "EntityManagementAiPlaygroundEntity":
+			var interfaceType EntityManagementAiPlaygroundEntity
 			err = json.Unmarshal(b, &interfaceType)
 			if err != nil {
 				return nil, err

@@ -2598,6 +2598,8 @@ packages:
         max_query_field_depth: 3
       - name: aimDatasetDeleteVersion
         max_query_field_depth: 3
+      - name: aiPlaygroundRunPlayground
+        max_query_field_depth: 3
     types:
       - name: EntityManagementEntity
         include_implementations:
@@ -2606,9 +2608,14 @@ packages:
           - EntityManagementCustomEvaluationEntity
           - EntityManagementAiEvaluationConfigEntity
           - EntityManagementAiProviderConfigEntity
+          - EntityManagementAiPlaygroundEntity
       - name: EntityManagementAiProviderConfigEntity
         skip_type_create: true
       - name: EntityManagementAdditionalParameter
+      # The pointer lets a run without a dataset leave `dataset` out: `omitempty` never omits a struct, so a
+      # plain AiPlaygroundPlaygroundDatasetInput would be sent as an empty object.
+      - name: AiPlaygroundPlaygroundDatasetInput
+        field_type_override: "*AiPlaygroundPlaygroundDatasetInput"
       - name: AimDatasetDeleteInput
       - name: AimDatasetDeleteResult
       - name: AimDatasetDeleteVersionInput

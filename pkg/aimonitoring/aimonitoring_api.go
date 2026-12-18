@@ -3,6 +3,45 @@ package aimonitoring
 
 import "context"
 
+// Executes a playground run across variations × inputs. Returns a runId immediately; the UI polls results via NRQL.
+func (a *Aimonitoring) AiPlaygroundRunPlayground(
+	run AiPlaygroundRunPlaygroundInput,
+) (*AiPlaygroundRunPlaygroundResult, error) {
+	return a.AiPlaygroundRunPlaygroundWithContext(context.Background(),
+		run,
+	)
+}
+
+// Executes a playground run across variations × inputs. Returns a runId immediately; the UI polls results via NRQL.
+func (a *Aimonitoring) AiPlaygroundRunPlaygroundWithContext(
+	ctx context.Context,
+	run AiPlaygroundRunPlaygroundInput,
+) (*AiPlaygroundRunPlaygroundResult, error) {
+
+	resp := AiPlaygroundRunPlaygroundQueryResponse{}
+	vars := map[string]interface{}{
+		"run": run,
+	}
+
+	if err := a.client.NerdGraphQueryWithContext(ctx, AiPlaygroundRunPlaygroundMutation, vars, &resp); err != nil {
+		return nil, err
+	}
+
+	return &resp.AiPlaygroundRunPlaygroundResult, nil
+}
+
+type AiPlaygroundRunPlaygroundQueryResponse struct {
+	AiPlaygroundRunPlaygroundResult AiPlaygroundRunPlaygroundResult `json:"AiPlaygroundRunPlayground"`
+}
+
+const AiPlaygroundRunPlaygroundMutation = `mutation(
+	$run: AiPlaygroundRunPlaygroundInput!,
+) { aiPlaygroundRunPlayground(
+	run: $run,
+) {
+	runId
+} }`
+
 // Creates a new dataset from an initial set of records.
 func (a *Aimonitoring) AimDatasetCreate(
 	dataset AimDatasetCreateInput,
@@ -401,6 +440,47 @@ const getEntityQuery = `query(
 			values
 		}
 	}
+	... on EntityManagementAiPlaygroundEntity {
+		__typename
+		description
+		latestVersionId
+		metadata {
+			createdAt
+			createdBy {
+				__typename
+				id
+				type
+				... on EntityManagementSystemActor {
+					__typename
+				}
+				... on EntityManagementUserActor {
+					__typename
+				}
+			}
+			updatedAt
+			updatedBy {
+				__typename
+				id
+				type
+				... on EntityManagementSystemActor {
+					__typename
+				}
+				... on EntityManagementUserActor {
+					__typename
+				}
+			}
+			version
+		}
+		scope {
+			id
+			type
+		}
+		tags {
+			key
+			values
+		}
+		versionCount
+	}
 	... on EntityManagementAiProviderConfigEntity {
 		__typename
 		additionalParams {
@@ -770,6 +850,47 @@ const getEntitySearchQuery = `query(
 				key
 				values
 			}
+		}
+		... on EntityManagementAiPlaygroundEntity {
+			__typename
+			description
+			latestVersionId
+			metadata {
+				createdAt
+				createdBy {
+					__typename
+					id
+					type
+					... on EntityManagementSystemActor {
+						__typename
+					}
+					... on EntityManagementUserActor {
+						__typename
+					}
+				}
+				updatedAt
+				updatedBy {
+					__typename
+					id
+					type
+					... on EntityManagementSystemActor {
+						__typename
+					}
+					... on EntityManagementUserActor {
+						__typename
+					}
+				}
+				version
+			}
+			scope {
+				id
+				type
+			}
+			tags {
+				key
+				values
+			}
+			versionCount
 		}
 		... on EntityManagementAiProviderConfigEntity {
 			__typename
