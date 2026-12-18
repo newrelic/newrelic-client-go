@@ -1,3 +1,11 @@
+<a name="v2.104.0"></a>
+## [v2.104.0] - 2026-12-17
+### Bug Fixes
+- **aimonitoring:** exclude the fields a customer key cannot read and decode GetEntity ([#1546](https://github.com/newrelic/newrelic-client-go/issues/1546))
+
+### Features
+- **aimonitoring:** add the entity query and the custom and managed evaluation entities ([#1545](https://github.com/newrelic/newrelic-client-go/issues/1545))
+
 <a name="v2.103.0"></a>
 ## [v2.103.0] - 2026-12-17
 ### Features
@@ -2485,7 +2493,8 @@
 - extract paging implementation
 - rename packages for clarity, promote Config to the public package
 
-[Unreleased]: https://github.com/newrelic/newrelic-client-go/compare/v2.103.0...HEAD
+[Unreleased]: https://github.com/newrelic/newrelic-client-go/compare/v2.104.0...HEAD
+[v2.104.0]: https://github.com/newrelic/newrelic-client-go/compare/v2.103.0...v2.104.0
 [v2.103.0]: https://github.com/newrelic/newrelic-client-go/compare/v2.102.4...v2.103.0
 [v2.102.4]: https://github.com/newrelic/newrelic-client-go/compare/v2.102.3...v2.102.4
 [v2.102.3]: https://github.com/newrelic/newrelic-client-go/compare/v2.102.2...v2.102.3
