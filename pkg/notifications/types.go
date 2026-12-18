@@ -935,13 +935,13 @@ type AiNotificationsConstraintError struct {
 // AiNotificationsCredentialsInput - Credential input object
 type AiNotificationsCredentialsInput struct {
 	// basic
-	Basic AiNotificationsBasicAuthInput `json:"basic,omitempty"`
+	Basic *AiNotificationsBasicAuthInput `json:"basic,omitempty"`
 	// customHeaders
 	CustomHeaders *AiNotificationsCustomHeadersAuthInput `json:"customHeaders,omitempty"`
 	// oauth2
-	Oauth2 AiNotificationsOAuth2AuthInput `json:"oauth2,omitempty"`
+	Oauth2 *AiNotificationsOAuth2AuthInput `json:"oauth2,omitempty"`
 	// token
-	Token AiNotificationsTokenAuthInput `json:"token,omitempty"`
+	Token *AiNotificationsTokenAuthInput `json:"token,omitempty"`
 	// type
 	Type AiNotificationsAuthType `json:"type"`
 }
@@ -1174,12 +1174,16 @@ type AiNotificationsOAuth2Auth struct {
 type AiNotificationsOAuth2AuthInput struct {
 	// accessTokenUrl
 	AccessTokenURL string `json:"accessTokenUrl"`
+	// audience
+	Audience string `json:"audience,omitempty"`
 	// authorizationUrl
 	AuthorizationURL string `json:"authorizationUrl"`
 	// clientId
 	ClientId string `json:"clientId"`
 	// clientSecret
 	ClientSecret SecureValue `json:"clientSecret"`
+	// grantType
+	GrantType AiNotificationsOAuth2GrantType `json:"grantType,omitempty"`
 	// prefix
 	Prefix string `json:"prefix,omitempty"`
 	// refreshInterval
@@ -1192,6 +1196,21 @@ type AiNotificationsOAuth2AuthInput struct {
 	Scope string `json:"scope,omitempty"`
 	// token
 	Token SecureValue `json:"token"`
+}
+
+// AiNotificationsOAuth2GrantType - OAuth2 grant type
+type AiNotificationsOAuth2GrantType string
+
+var AiNotificationsOAuth2GrantTypeTypes = struct {
+	// Authorization code grant
+	AUTHORIZATION_CODE AiNotificationsOAuth2GrantType
+	// Client credentials grant (machine-to-machine)
+	CLIENT_CREDENTIALS AiNotificationsOAuth2GrantType
+}{
+	// Authorization code grant
+	AUTHORIZATION_CODE: "AUTHORIZATION_CODE",
+	// Client credentials grant (machine-to-machine)
+	CLIENT_CREDENTIALS: "CLIENT_CREDENTIALS",
 }
 
 // AiNotificationsOrganizationStitchedFields - Organization level queries

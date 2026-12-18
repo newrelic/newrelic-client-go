@@ -40,7 +40,7 @@ func TestNotificationMutationDestination(t *testing.T) {
 	}
 	destination.Auth = &AiNotificationsCredentialsInput{
 		Type: AiNotificationsAuthTypeTypes.TOKEN,
-		Token: AiNotificationsTokenAuthInput{
+		Token: &AiNotificationsTokenAuthInput{
 			Token:  "Token",
 			Prefix: "Bearer",
 		},
@@ -77,7 +77,7 @@ func TestNotificationMutationDestination(t *testing.T) {
 	}
 	updateDestination.Auth = &AiNotificationsCredentialsInput{
 		Type: AiNotificationsAuthTypeTypes.TOKEN,
-		Token: AiNotificationsTokenAuthInput{
+		Token: &AiNotificationsTokenAuthInput{
 			Token:  "TokenUpdate",
 			Prefix: "BearerUpdate",
 		},
@@ -216,7 +216,7 @@ func TestNotificationMutationDestination_secureUrl(t *testing.T) {
 	}
 	destination.Auth = &AiNotificationsCredentialsInput{
 		Type: AiNotificationsAuthTypeTypes.TOKEN,
-		Token: AiNotificationsTokenAuthInput{
+		Token: &AiNotificationsTokenAuthInput{
 			Token:  "Token",
 			Prefix: "Bearer",
 		},
@@ -259,7 +259,7 @@ func TestNotificationMutationDestination_secureUrl(t *testing.T) {
 	}
 	updateDestination.Auth = &AiNotificationsCredentialsInput{
 		Type: AiNotificationsAuthTypeTypes.TOKEN,
-		Token: AiNotificationsTokenAuthInput{
+		Token: &AiNotificationsTokenAuthInput{
 			Token:  "TokenUpdate",
 			Prefix: "BearerUpdate",
 		},
@@ -302,7 +302,7 @@ func TestNotificationMutationChannel(t *testing.T) {
 	}
 	destination.Auth = &AiNotificationsCredentialsInput{
 		Type: AiNotificationsAuthTypeTypes.TOKEN,
-		Token: AiNotificationsTokenAuthInput{
+		Token: &AiNotificationsTokenAuthInput{
 			Token:  "Token",
 			Prefix: "Bearer",
 		},
@@ -410,7 +410,7 @@ func TestNotificationMutationDestination_AccountID(t *testing.T) {
 	}
 	destination.Auth = &AiNotificationsCredentialsInput{
 		Type: AiNotificationsAuthTypeTypes.TOKEN,
-		Token: AiNotificationsTokenAuthInput{
+		Token: &AiNotificationsTokenAuthInput{
 			Token:  "Token",
 			Prefix: "Bearer",
 		},
@@ -448,7 +448,7 @@ func TestNotificationMutationDestination_AccountID(t *testing.T) {
 	}
 	updateDestination.Auth = &AiNotificationsCredentialsInput{
 		Type: AiNotificationsAuthTypeTypes.TOKEN,
-		Token: AiNotificationsTokenAuthInput{
+		Token: &AiNotificationsTokenAuthInput{
 			Token:  "TokenUpdate",
 			Prefix: "BearerUpdate",
 		},
@@ -533,7 +533,7 @@ func TestNotificationMutationDestination_Scope(t *testing.T) {
 	}
 	updateDestination.Auth = &AiNotificationsCredentialsInput{
 		Type: AiNotificationsAuthTypeTypes.TOKEN,
-		Token: AiNotificationsTokenAuthInput{
+		Token: &AiNotificationsTokenAuthInput{
 			Token:  "TokenUpdate",
 			Prefix: "BearerUpdate",
 		},

@@ -273,7 +273,7 @@ func TestCreateDestination(t *testing.T) {
 			},
 		},
 		Auth: &AiNotificationsCredentialsInput{
-			Basic: AiNotificationsBasicAuthInput{
+			Basic: &AiNotificationsBasicAuthInput{
 				User:     user,
 				Password: "Pass",
 			},
@@ -336,7 +336,7 @@ func TestCreateDestinationWithAccountScope(t *testing.T) {
 			},
 		},
 		Auth: &AiNotificationsCredentialsInput{
-			Basic: AiNotificationsBasicAuthInput{
+			Basic: &AiNotificationsBasicAuthInput{
 				User:     user,
 				Password: "Pass",
 			},
@@ -585,7 +585,7 @@ func TestUpdateDestination(t *testing.T) {
 			},
 		},
 		Auth: &AiNotificationsCredentialsInput{
-			Basic: AiNotificationsBasicAuthInput{
+			Basic: &AiNotificationsBasicAuthInput{
 				User:     user,
 				Password: "Pass",
 			},
@@ -650,7 +650,7 @@ func TestUpdateDestinationWithAccountScope(t *testing.T) {
 			},
 		},
 		Auth: &AiNotificationsCredentialsInput{
-			Basic: AiNotificationsBasicAuthInput{
+			Basic: &AiNotificationsBasicAuthInput{
 				User:     user,
 				Password: "Pass",
 			},
@@ -736,7 +736,7 @@ func TestUpdateDestinationWithOrgScope(t *testing.T) {
 			},
 		},
 		Auth: &AiNotificationsCredentialsInput{
-			Basic: AiNotificationsBasicAuthInput{
+			Basic: &AiNotificationsBasicAuthInput{
 				User:     user,
 				Password: "Pass",
 			},
@@ -806,7 +806,7 @@ func TestCreateDestinationWithOrgScope(t *testing.T) {
 			},
 		},
 		Auth: &AiNotificationsCredentialsInput{
-			Basic: AiNotificationsBasicAuthInput{
+			Basic: &AiNotificationsBasicAuthInput{
 				User:     user,
 				Password: "Pass",
 			},
@@ -1008,7 +1008,7 @@ func TestCreateDestinationWithAccountIDAndOrgScope(t *testing.T) {
 			},
 		},
 		Auth: &AiNotificationsCredentialsInput{
-			Basic: AiNotificationsBasicAuthInput{
+			Basic: &AiNotificationsBasicAuthInput{
 				User:     user,
 				Password: "Pass",
 			},
@@ -1078,7 +1078,7 @@ func TestUpdateDestinationWithAccountIDAndOrgScope(t *testing.T) {
 			},
 		},
 		Auth: &AiNotificationsCredentialsInput{
-			Basic: AiNotificationsBasicAuthInput{
+			Basic: &AiNotificationsBasicAuthInput{
 				User:     user,
 				Password: "Pass",
 			},
