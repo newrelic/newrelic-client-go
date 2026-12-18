@@ -3,6 +3,45 @@ package aimonitoring
 
 import "context"
 
+// Executes a playground run across variations × inputs. Returns a runId immediately; the UI polls results via NRQL.
+func (a *Aimonitoring) AiPlaygroundRunPlayground(
+	run AiPlaygroundRunPlaygroundInput,
+) (*AiPlaygroundRunPlaygroundResult, error) {
+	return a.AiPlaygroundRunPlaygroundWithContext(context.Background(),
+		run,
+	)
+}
+
+// Executes a playground run across variations × inputs. Returns a runId immediately; the UI polls results via NRQL.
+func (a *Aimonitoring) AiPlaygroundRunPlaygroundWithContext(
+	ctx context.Context,
+	run AiPlaygroundRunPlaygroundInput,
+) (*AiPlaygroundRunPlaygroundResult, error) {
+
+	resp := AiPlaygroundRunPlaygroundQueryResponse{}
+	vars := map[string]interface{}{
+		"run": run,
+	}
+
+	if err := a.client.NerdGraphQueryWithContext(ctx, AiPlaygroundRunPlaygroundMutation, vars, &resp); err != nil {
+		return nil, err
+	}
+
+	return &resp.AiPlaygroundRunPlaygroundResult, nil
+}
+
+type AiPlaygroundRunPlaygroundQueryResponse struct {
+	AiPlaygroundRunPlaygroundResult AiPlaygroundRunPlaygroundResult `json:"AiPlaygroundRunPlayground"`
+}
+
+const AiPlaygroundRunPlaygroundMutation = `mutation(
+	$run: AiPlaygroundRunPlaygroundInput!,
+) { aiPlaygroundRunPlayground(
+	run: $run,
+) {
+	runId
+} }`
+
 // Creates a new dataset from an initial set of records.
 func (a *Aimonitoring) AimDatasetCreate(
 	dataset AimDatasetCreateInput,
