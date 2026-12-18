@@ -1,5 +1,10 @@
+<a name="v2.105.0"></a>
+## [v2.105.0] - 2026-12-18
+### Features
+- **aimonitoring:** add the playground run mutation and the AI playground entity ([#1547](https://github.com/newrelic/newrelic-client-go/issues/1547))
+
 <a name="v2.104.0"></a>
-## [v2.104.0] - 2026-12-17
+## [v2.104.0] - 2026-12-18
 ### Bug Fixes
 - **aimonitoring:** exclude the fields a customer key cannot read and decode GetEntity ([#1546](https://github.com/newrelic/newrelic-client-go/issues/1546))
 
@@ -2493,7 +2498,8 @@
 - extract paging implementation
 - rename packages for clarity, promote Config to the public package
 
-[Unreleased]: https://github.com/newrelic/newrelic-client-go/compare/v2.104.0...HEAD
+[Unreleased]: https://github.com/newrelic/newrelic-client-go/compare/v2.105.0...HEAD
+[v2.105.0]: https://github.com/newrelic/newrelic-client-go/compare/v2.104.0...v2.105.0
 [v2.104.0]: https://github.com/newrelic/newrelic-client-go/compare/v2.103.0...v2.104.0
 [v2.103.0]: https://github.com/newrelic/newrelic-client-go/compare/v2.102.4...v2.103.0
 [v2.102.4]: https://github.com/newrelic/newrelic-client-go/compare/v2.102.3...v2.102.4
