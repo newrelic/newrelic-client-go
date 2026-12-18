@@ -5309,30 +5309,6 @@ type EntityManagementAiEvaluationConfigEntity struct {
 
 func (x *EntityManagementAiEvaluationConfigEntity) ImplementsEntityManagementEntity() {}
 
-// EntityManagementAiPlaygroundEntity - A saved AI playground
-type EntityManagementAiPlaygroundEntity struct {
-	// The entity description.
-	Description string `json:"description,omitempty"`
-	// The entity's global unique identifier.
-	ID string `json:"id"`
-	// latest AiPlaygroundVersionEntity ID mapped
-	LatestVersionId string `json:"latestVersionId,omitempty"`
-	// Metadata about the entity.
-	Metadata EntityManagementMetadata `json:"metadata"`
-	// User-provided playground name.
-	Name string `json:"name"`
-	// The entity's scope.
-	Scope EntityManagementScopedReference `json:"scope"`
-	// Collection of tags.
-	Tags []EntityManagementTag `json:"tags"`
-	// The entity type.
-	Type string `json:"type"`
-	// The total number of versions that have been created for this playground's config.
-	VersionCount int `json:"versionCount,omitempty"`
-}
-
-func (x *EntityManagementAiPlaygroundEntity) ImplementsEntityManagementEntity() {}
-
 // EntityManagementAiToolEntity - Tool configuration for agentic-platform
 type EntityManagementAiToolEntity struct {
 	// short description of the tool, useful for tool discovery by an agent
@@ -11132,16 +11108,6 @@ func UnmarshalEntityManagementEntityInterface(b []byte) (*EntityManagementEntity
 		switch typeName {
 		case "EntityManagementAiEvaluationConfigEntity":
 			var interfaceType EntityManagementAiEvaluationConfigEntity
-			err = json.Unmarshal(b, &interfaceType)
-			if err != nil {
-				return nil, err
-			}
-
-			var xxx EntityManagementEntityInterface = &interfaceType
-
-			return &xxx, nil
-		case "EntityManagementAiPlaygroundEntity":
-			var interfaceType EntityManagementAiPlaygroundEntity
 			err = json.Unmarshal(b, &interfaceType)
 			if err != nil {
 				return nil, err

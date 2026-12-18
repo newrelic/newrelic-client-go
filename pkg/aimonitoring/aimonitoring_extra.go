@@ -1,6 +1,9 @@
 package aimonitoring
 
-import "encoding/json"
+import (
+	"context"
+	"encoding/json"
+)
 
 // DO NOT DELETE
 //
@@ -71,3 +74,74 @@ func (x *EntityManagementActorStitchedFields) UnmarshalJSON(b []byte) error {
 
 	return nil
 }
+
+// AiPlaygroundEntity is an AI_PLAYGROUND entity: the playground of a user in an account.
+//
+// Hand-written, like the search below. EntityManagementAiPlaygroundEntity is not generated into the shared
+// entity queries (it is not listed under include_implementations in .tutone.yml): its latestVersionId is
+// nullable there and non-null on the dataset entities, and NerdGraph rejects a query that selects both with
+// FieldsConflict, which would break every other entity query of this package.
+type AiPlaygroundEntity struct {
+	// The entity's global unique identifier.
+	ID string `json:"id"`
+	// The playground's name; the playground page names it "<user id>:<account id>:defaultconfig".
+	Name string `json:"name"`
+	// The entity's scope.
+	Scope EntityManagementScopedReference `json:"scope"`
+}
+
+// AiPlaygroundEntitySearchResult is one page of AI_PLAYGROUND entities.
+type AiPlaygroundEntitySearchResult struct {
+	// The playgrounds of this page.
+	Entities []AiPlaygroundEntity `json:"entities"`
+	// The cursor of the next page, empty on the last one.
+	NextCursor string `json:"nextCursor,omitempty"`
+}
+
+type aiPlaygroundEntitySearchResponse struct {
+	Actor struct {
+		EntityManagement struct {
+			EntitySearch AiPlaygroundEntitySearchResult `json:"entitySearch"`
+		} `json:"entityManagement"`
+	} `json:"actor"`
+}
+
+// GetAiPlaygroundEntitySearch reads one page of the AI_PLAYGROUND entities the API key can see. Pass a nil cursor
+// for the first page and the NextCursor of the previous page for the next one.
+func (a *Aimonitoring) GetAiPlaygroundEntitySearch(cursor *string) (*AiPlaygroundEntitySearchResult, error) {
+	return a.GetAiPlaygroundEntitySearchWithContext(context.Background(), cursor)
+}
+
+// GetAiPlaygroundEntitySearchWithContext is GetAiPlaygroundEntitySearch with a context.
+func (a *Aimonitoring) GetAiPlaygroundEntitySearchWithContext(ctx context.Context, cursor *string) (*AiPlaygroundEntitySearchResult, error) {
+	resp := aiPlaygroundEntitySearchResponse{}
+	vars := map[string]interface{}{
+		"cursor": cursor,
+	}
+
+	if err := a.client.NerdGraphQueryWithContext(ctx, getAiPlaygroundEntitySearchQuery, vars, &resp); err != nil {
+		return nil, err
+	}
+
+	return &resp.Actor.EntityManagement.EntitySearch, nil
+}
+
+// Its own query, never merged with the generated ones: see AiPlaygroundEntity.
+const getAiPlaygroundEntitySearchQuery = `query(
+	$cursor: String,
+) { actor { entityManagement { entitySearch(
+	query: "type = 'AI_PLAYGROUND'",
+	cursor: $cursor,
+) {
+	entities {
+		id
+		name
+		... on EntityManagementAiPlaygroundEntity {
+			scope {
+				id
+				type
+			}
+		}
+	}
+	nextCursor
+} } } }`

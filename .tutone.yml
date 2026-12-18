@@ -2608,7 +2608,6 @@ packages:
           - EntityManagementCustomEvaluationEntity
           - EntityManagementAiEvaluationConfigEntity
           - EntityManagementAiProviderConfigEntity
-          - EntityManagementAiPlaygroundEntity
       - name: EntityManagementAiProviderConfigEntity
         skip_type_create: true
       - name: EntityManagementAdditionalParameter

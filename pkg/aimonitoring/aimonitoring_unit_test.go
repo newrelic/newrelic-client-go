@@ -973,28 +973,80 @@ func TestUnitAiPlaygroundRunPlayground_Error(t *testing.T) {
 	assert.Nil(t, result)
 }
 
-func TestUnitGetEntitySearch_AiPlaygrounds(t *testing.T) {
+func TestUnitGetAiPlaygroundEntitySearch(t *testing.T) {
 	t.Parallel()
 
 	client, lastRequest := newMockResponseCapturingRequest(t, testPlaygroundSearchResponseJSON, http.StatusOK)
 
-	result, err := client.GetEntitySearch(nil, "type = 'AI_PLAYGROUND'")
+	result, err := client.GetAiPlaygroundEntitySearch(nil)
 	require.NoError(t, err)
 	require.NotNil(t, result)
 
-	assert.Equal(t, "type = 'AI_PLAYGROUND'", lastRequest.Variables["query"])
+	assert.Contains(t, lastRequest.Query, "type = 'AI_PLAYGROUND'")
+	assert.Contains(t, lastRequest.Query, "cursor: $cursor")
+	assert.Nil(t, lastRequest.Variables["cursor"], "the first page has no cursor")
 	assertQueryAsksForNoUnreadableFields(t, lastRequest.Query)
+
 	assert.Equal(t, "next-page-cursor", result.NextCursor)
 	require.Len(t, result.Entities, 2)
 
-	first, ok := result.Entities[0].(*EntityManagementAiPlaygroundEntity)
-	require.True(t, ok, "expected *EntityManagementAiPlaygroundEntity, got %T", result.Entities[0])
-	assert.Equal(t, testPlaygroundEntityGUID, first.ID)
-	assert.Equal(t, "123:11859098:defaultconfig", first.Name)
-	assert.Equal(t, EntityManagementScopedReference{ID: "11859098", Type: EntityManagementEntityScopeTypes.ACCOUNT}, first.Scope)
-	assert.Equal(t, 2, first.VersionCount)
+	assert.Equal(t, AiPlaygroundEntity{
+		ID:    testPlaygroundEntityGUID,
+		Name:  "123:11859098:defaultconfig",
+		Scope: EntityManagementScopedReference{ID: "11859098", Type: EntityManagementEntityScopeTypes.ACCOUNT},
+	}, result.Entities[0])
+	assert.Equal(t, "456:11859098:defaultconfig", result.Entities[1].Name)
+}
 
-	second, ok := result.Entities[1].(*EntityManagementAiPlaygroundEntity)
-	require.True(t, ok)
-	assert.Equal(t, "456:11859098:defaultconfig", second.Name)
+func TestUnitGetAiPlaygroundEntitySearch_SendsCursorVariable(t *testing.T) {
+	t.Parallel()
+
+	client, lastRequest := newMockResponseCapturingRequest(t, testPlaygroundSearchResponseJSON, http.StatusOK)
+
+	cursor := "current-page-cursor"
+	_, err := client.GetAiPlaygroundEntitySearch(&cursor)
+	require.NoError(t, err)
+
+	assert.Equal(t, cursor, lastRequest.Variables["cursor"])
+}
+
+func TestUnitGetAiPlaygroundEntitySearch_NoPlaygrounds(t *testing.T) {
+	t.Parallel()
+
+	client, _ := newMockResponseCapturingRequest(t, `{"data": {"actor": {"entityManagement": {"entitySearch": {"entities": [], "nextCursor": null}}}}}`, http.StatusOK)
+
+	result, err := client.GetAiPlaygroundEntitySearch(nil)
+	require.NoError(t, err)
+	assert.Empty(t, result.Entities)
+	assert.Empty(t, result.NextCursor)
+}
+
+func TestUnitGetAiPlaygroundEntitySearch_Error(t *testing.T) {
+	t.Parallel()
+
+	client, _ := newMockResponseCapturingRequest(t, `{"errors": [{"message": "boom"}]}`, http.StatusOK)
+
+	result, err := client.GetAiPlaygroundEntitySearch(nil)
+	require.Error(t, err)
+	assert.ErrorContains(t, err, "boom")
+	assert.Nil(t, result)
+}
+
+// EntityManagementAiPlaygroundEntity must stay out of the shared entity queries. Its latestVersionId is nullable
+// there and non-null on the dataset entities, and NerdGraph rejects a query that selects both with
+// "FieldsConflict ... 'latestVersionId' : fields have different nullability shapes", which broke every entity query
+// (datasets, model providers, evaluators) when it was listed under include_implementations. A mocked response
+// cannot show that, so this checks the query text; the playground search has its own query.
+func TestUnitSharedQueriesDoNotSelectThePlaygroundEntity(t *testing.T) {
+	t.Parallel()
+
+	for name, query := range map[string]string{
+		"getEntityQuery":       getEntityQuery,
+		"getEntitySearchQuery": getEntitySearchQuery,
+	} {
+		assert.False(t, strings.Contains(query, "EntityManagementAiPlaygroundEntity"),
+			"%s selects EntityManagementAiPlaygroundEntity: remove it from include_implementations in .tutone.yml (FieldsConflict on latestVersionId)", name)
+	}
+
+	assert.True(t, strings.Contains(getAiPlaygroundEntitySearchQuery, "EntityManagementAiPlaygroundEntity"))
 }

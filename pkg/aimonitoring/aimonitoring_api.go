@@ -440,47 +440,6 @@ const getEntityQuery = `query(
 			values
 		}
 	}
-	... on EntityManagementAiPlaygroundEntity {
-		__typename
-		description
-		latestVersionId
-		metadata {
-			createdAt
-			createdBy {
-				__typename
-				id
-				type
-				... on EntityManagementSystemActor {
-					__typename
-				}
-				... on EntityManagementUserActor {
-					__typename
-				}
-			}
-			updatedAt
-			updatedBy {
-				__typename
-				id
-				type
-				... on EntityManagementSystemActor {
-					__typename
-				}
-				... on EntityManagementUserActor {
-					__typename
-				}
-			}
-			version
-		}
-		scope {
-			id
-			type
-		}
-		tags {
-			key
-			values
-		}
-		versionCount
-	}
 	... on EntityManagementAiProviderConfigEntity {
 		__typename
 		additionalParams {
@@ -850,47 +809,6 @@ const getEntitySearchQuery = `query(
 				key
 				values
 			}
-		}
-		... on EntityManagementAiPlaygroundEntity {
-			__typename
-			description
-			latestVersionId
-			metadata {
-				createdAt
-				createdBy {
-					__typename
-					id
-					type
-					... on EntityManagementSystemActor {
-						__typename
-					}
-					... on EntityManagementUserActor {
-						__typename
-					}
-				}
-				updatedAt
-				updatedBy {
-					__typename
-					id
-					type
-					... on EntityManagementSystemActor {
-						__typename
-					}
-					... on EntityManagementUserActor {
-						__typename
-					}
-				}
-				version
-			}
-			scope {
-				id
-				type
-			}
-			tags {
-				key
-				values
-			}
-			versionCount
 		}
 		... on EntityManagementAiProviderConfigEntity {
 			__typename
