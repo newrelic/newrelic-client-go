@@ -333,7 +333,8 @@ type RawConfigurationPlatformOptions struct {
 }
 
 type DashboardWidgetLegend struct {
-	Enabled *bool `json:"enabled,omitempty"`
+	Enabled  *bool  `json:"enabled,omitempty"`
+	Position string `json:"position,omitempty"`
 }
 
 type DashboardWidgetRefreshRate struct {
@@ -423,13 +424,13 @@ type DashboardWidgetChartStylesGradient struct {
 }
 
 type DashboardWidgetChartStylesLineWidths struct {
-	LineWidth       int                                           `json:"lineWidth,omitempty"`
+	LineWidth       float64                                       `json:"lineWidth,omitempty"`
 	SeriesOverrides []DashboardWidgetChartStylesLineWidthOverride `json:"seriesOverrides,omitempty"`
 }
 
 type DashboardWidgetChartStylesLineWidthOverride struct {
-	SeriesName string `json:"seriesName,omitempty"`
-	LineWidth  int    `json:"lineWidth,omitempty"`
+	SeriesName string  `json:"seriesName,omitempty"`
+	LineWidth  float64 `json:"lineWidth,omitempty"`
 }
 
 type DashboardWidgetChartStylesPointTypes struct {

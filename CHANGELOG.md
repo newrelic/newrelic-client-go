@@ -1,3 +1,26 @@
+<a name="v2.104.0"></a>
+## [v2.104.0] - 2026-12-17
+### Bug Fixes
+- **aimonitoring:** exclude the fields a customer key cannot read and decode GetEntity ([#1546](https://github.com/newrelic/newrelic-client-go/issues/1546))
+
+### Features
+- **aimonitoring:** add the entity query and the custom and managed evaluation entities ([#1545](https://github.com/newrelic/newrelic-client-go/issues/1545))
+
+<a name="v2.103.0"></a>
+## [v2.103.0] - 2026-12-17
+### Features
+- **aimonitoring:** add ai provider config entities to entity search ([#1543](https://github.com/newrelic/newrelic-client-go/issues/1543))
+
+<a name="v2.102.4"></a>
+## [v2.102.4] - 2026-12-16
+### Bug Fixes
+- **dashboards:** add legend.position field to DashboardWidgetLegend ([#1516](https://github.com/newrelic/newrelic-client-go/issues/1516))
+
+<a name="v2.102.3"></a>
+## [v2.102.3] - 2026-12-16
+### Bug Fixes
+- **dashboards:** change lineWidth fields from int to float64 ([#1541](https://github.com/newrelic/newrelic-client-go/issues/1541))
+
 <a name="v2.102.2"></a>
 ## [v2.102.2] - 2026-12-15
 ### Bug Fixes
@@ -2470,7 +2493,11 @@
 - extract paging implementation
 - rename packages for clarity, promote Config to the public package
 
-[Unreleased]: https://github.com/newrelic/newrelic-client-go/compare/v2.102.2...HEAD
+[Unreleased]: https://github.com/newrelic/newrelic-client-go/compare/v2.104.0...HEAD
+[v2.104.0]: https://github.com/newrelic/newrelic-client-go/compare/v2.103.0...v2.104.0
+[v2.103.0]: https://github.com/newrelic/newrelic-client-go/compare/v2.102.4...v2.103.0
+[v2.102.4]: https://github.com/newrelic/newrelic-client-go/compare/v2.102.3...v2.102.4
+[v2.102.3]: https://github.com/newrelic/newrelic-client-go/compare/v2.102.2...v2.102.3
 [v2.102.2]: https://github.com/newrelic/newrelic-client-go/compare/v2.102.1...v2.102.2
 [v2.102.1]: https://github.com/newrelic/newrelic-client-go/compare/v2.102.0...v2.102.1
 [v2.102.0]: https://github.com/newrelic/newrelic-client-go/compare/v2.101.0...v2.102.0
